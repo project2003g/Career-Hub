@@ -7,6 +7,8 @@
 <title>Career Hub | Free CV & Interview Tools</title>
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="index,follow">
+<meta name="author" content="Career Hub">
+<meta name="application-name" content="Career Hub">
 <meta name="description" content="أنشئ سيرة ذاتية ورسالة تغطية وتدرّب على أسئلة مقابلات العمل حسب المهنة مجانًا.">
 <style>
 
@@ -83,6 +85,43 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:25px 15px;b
  .panel{border:0;box-shadow:none;padding:0}
  #cv-preview{border:0;border-radius:0;min-height:0;padding:0;box-shadow:none}
 }
+
+/* Career Hub quality update */
+:root{scroll-behavior:smooth}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:2px}
+.brand{white-space:nowrap}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.15);border-radius:50%;inset-inline-end:-90px;top:-120px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.tool.active{animation:fadeIn .18s ease-out}
+@keyframes fadeIn{from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:none}}
+.template-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cv-preview.template-modern .cv-top{background:#f1f5ff;padding:20px;border:0;border-inline-start:5px solid var(--cv-accent);border-radius:8px}
+#cv-preview.template-modern .cv-name{letter-spacing:-.4px}
+#cv-preview.template-compact{padding:25px;font-size:.92rem}
+#cv-preview.template-compact .cv-section{margin-top:12px}
+#cv-preview.template-compact .cv-top{padding-bottom:12px}
+#cv-preview.template-classic .cv-top{border-bottom-style:double}
+.cv-contact,.cv-links{overflow-wrap:anywhere}
+.cv-links{font-size:.82rem;color:#536174;margin:7px 0}
+#cl-preview{width:100%;min-height:340px;resize:vertical;line-height:1.7}
+.practice-box{margin-top:18px;padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.practice-box textarea{background:var(--surface);min-height:130px}
+.word-count{font-size:.78rem;color:var(--muted);text-align:end}
+.site-links{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin:10px 0}
+.site-links button{border:0;background:none;color:var(--primary);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,8,23,.62);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.info-modal{background:var(--surface);color:var(--text);width:min(720px,100%);max-height:85vh;overflow:auto;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 25px 80px rgba(0,0,0,.28)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-22px;background:var(--surface);padding:2px 0 12px}
+.modal-close{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:9px;padding:7px 12px}
+.info-modal p,.info-modal li{color:var(--muted)}
+.info-modal a{color:var(--primary);overflow-wrap:anywhere}
+footer{padding-bottom:32px}
+@media(max-width:480px){.template-row{grid-template-columns:1fr 1fr}.info-modal{padding:17px}}
+@media print{
+ #cv-preview.template-modern .cv-top{background:#f1f5ff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
 </style>
 </head>
 <body>
@@ -114,6 +153,10 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:25px 15px;b
       <h2 data-i18n="cvEditor">بيانات السيرة الذاتية</h2>
       <label for="cv-color" data-i18n="lblColor">لون القالب</label>
       <input type="color" id="cv-color" value="#1d4ed8">
+      <div class="template-row">
+        <div><label for="cv-template" data-i18n="lblTemplate">CV layout</label>
+        <select id="cv-template"><option value="classic" data-i18n="templateClassic">Classic</option><option value="modern" data-i18n="templateModern">Modern</option><option value="compact" data-i18n="templateCompact">Compact</option></select></div>
+      </div>
       <label for="photo" data-i18n="lblPhoto">الصورة الشخصية (اختياري)</label>
       <input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
       <p class="hint" data-i18n="photoHint">PNG أو JPG أو WebP، بحد أقصى 2 ميغابايت.</p>
@@ -123,11 +166,16 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:25px 15px;b
         <div><label for="email" data-i18n="lblEmail">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email"></div>
         <div><label for="phone" data-i18n="lblPhone">رقم الهاتف</label><input id="phone" autocomplete="tel"></div>
         <div style="grid-column:1/-1"><label for="city" data-i18n="lblCity">المدينة، الدولة</label><input id="city"></div>
+        <div><label for="website" data-i18n="lblWebsite">Website / Portfolio</label><input id="website" type="url" inputmode="url"></div>
+        <div><label for="linkedin" data-i18n="lblLinkedIn">LinkedIn</label><input id="linkedin" type="url" inputmode="url"></div>
       </div>
       <label for="summary" data-i18n="lblSummary">الملخص المهني</label><textarea id="summary"></textarea>
       <label for="exp" data-i18n="lblExp">الخبرة العملية</label><textarea id="exp"></textarea>
       <label for="edu" data-i18n="lblEdu">التعليم</label><textarea id="edu"></textarea>
       <label for="skills" data-i18n="lblSkills">المهارات (افصل بينها بفاصلة)</label><textarea id="skills"></textarea>
+      <label for="languages" data-i18n="lblLanguages">Languages</label><textarea id="languages"></textarea>
+      <label for="certifications" data-i18n="lblCertifications">Certifications</label><textarea id="certifications"></textarea>
+      <label for="projects" data-i18n="lblProjects">Projects / Achievements</label><textarea id="projects"></textarea>
       <div class="actions">
         <button class="btn btn-primary" id="print-btn" type="button" data-i18n="btnDownload">طباعة / حفظ PDF</button>
         <button class="btn btn-secondary" id="clear-btn" type="button" data-i18n="btnClear">مسح البيانات</button>
@@ -136,7 +184,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:25px 15px;b
     </div>
     <div class="panel preview-wrap">
       <div class="preview-head no-print"><h2 data-i18n="previewTitle">معاينة مباشرة</h2><span class="hint" data-i18n="previewHint">تتحدث تلقائيًا</span></div>
-      <div id="cv-preview" aria-live="polite"><div class="empty-note">CV preview</div></div>
+      <div id="cv-preview" aria-live="polite"><div class="empty-note" data-i18n="emptyPreview">CV preview</div></div>
     </div>
   </section>
 
@@ -153,18 +201,24 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:25px 15px;b
       </div>
       <div class="status" id="cl-status" aria-live="polite"></div>
     </div>
-    <div class="panel"><h2 data-i18n="clPreview">معاينة الرسالة</h2><div id="cl-preview"></div></div>
+    <div class="panel"><h2 data-i18n="clPreview">معاينة الرسالة</h2><textarea id="cl-preview" rows="15" data-i18n-placeholder="clPreviewPlaceholder" aria-label="Editable cover letter"></textarea></div>
   </section>
 
   <section id="int-tool" class="tool">
     <div class="panel">
       <h2 data-i18n="intTitle">أسئلة مقابلات العمل</h2>
       <p class="hint" data-i18n="intIntro">اختر المجال الأقرب للوظيفة التي تتقدم إليها، ثم افتح الأسئلة لقراءة ما قد يُطرح ونصيحة للتحضير.</p>
-      <div class="hint" role="note">الأسئلة للتدريب والاستعداد؛ تختلف المقابلات حسب الشركة والبلد ومستوى الخبرة.</div>
+      <div class="hint" role="note" data-i18n="interviewDisclaimer">الأسئلة للتدريب والاستعداد؛ تختلف المقابلات حسب الشركة والبلد ومستوى الخبرة.</div>
       <label for="job-category" data-i18n="jobCategoryLabel">ما الوظيفة أو المجال الذي تستعد لمقابلته؟</label>
       <select id="job-category" aria-label="Job category"></select>
       <p class="hint" data-i18n="jobCategoryNote">الأسئلة تدريبية مبنية على أنماط شائعة في المجال، وليست أسئلة مؤكدة من شركة محددة.</p>
       <div id="questions"></div>
+      <div class="practice-box">
+        <h3 data-i18n="practiceTitle">Practice your answer</h3>
+        <p class="hint" data-i18n="practiceIntro">Write or rehearse your own answer. Your practice notes stay in this page and are not sent to a server.</p>
+        <textarea id="practice-answer" data-i18n-placeholder="practicePlaceholder" rows="5"></textarea>
+        <div class="word-count" id="practice-count" aria-live="polite">0 words</div>
+      </div>
     </div>
   </section>
 
@@ -201,8 +255,21 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:25px 15px;b
   </section>
   <div class="ad-slot no-print" data-i18n="adBottom">مساحة إعلانية — غير مفعّلة</div>
 </main>
+
+<div class="modal-backdrop no-print" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+  <section class="info-modal">
+    <div class="modal-head"><h2 id="info-title">Career Hub</h2><button class="modal-close" id="info-close" type="button" data-i18n="close">Close</button></div>
+    <div id="info-content"></div>
+  </section>
+</div>
 <footer class="no-print">
   <p data-i18n="privacy">تُحفظ بياناتك محليًا في هذا المتصفح. لا تُرسل السيرة الذاتية إلى خادم بواسطة هذا النموذج.</p>
+  <nav class="site-links" aria-label="Information">
+    <button type="button" data-info="about" data-i18n="linkAbout">About</button>
+    <button type="button" data-info="contact" data-i18n="linkContact">Contact</button>
+    <button type="button" data-info="privacy" data-i18n="linkPrivacy">Privacy</button>
+    <button type="button" data-info="terms" data-i18n="linkTerms">Terms</button>
+  </nav>
   <p>© <span id="year"></span> Career Hub</p>
 </footer>
 <script>
@@ -210,7 +277,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:25px 15px;b
 const translations={
  ar:{
   eyebrow:"أدواتك المهنية في مكان واحد",heroTitle:"قدّم نفسك بثقة.",heroText:"أنشئ سيرتك الذاتية، اكتب رسالة التغطية، واستعد لمقابلة العمل بخطوات بسيطة.",
-  adTop:"مساحة إعلانية — غير مفعّلة",adBottom:"مساحة إعلانية — غير مفعّلة",tabGuide:"دليل الاستخدام",guideTitle:"دليل استخدام Career Hub",guideIntro:"هذا الدليل يشرح لك من أين تبدأ، وماذا يفعل كل قسم وزر في الموقع.",guideStartTitle:"ابدأ من هنا",guideStart1:"افتح تبويب السيرة الذاتية واملأ بياناتك الأساسية.",guideStart2:"راقب المعاينة المباشرة؛ تتغير كلما كتبت أو عدّلت معلومة.",guideStart3:"استخدم زر طباعة / حفظ PDF، ثم اختر Save as PDF أو حفظ كملف PDF من نافذة الطباعة.",guideStart4:"انتقل إلى رسالة التغطية، واكتب اسمك والشركة والوظيفة ونقاط قوتك، ثم اضغط إنشاء الرسالة.",guideStart5:"افتح التدريب للمقابلة، واضغط أي سؤال لقراءة نصيحة تساعدك على إعداد إجابتك.",guideControlsTitle:"الأزرار العامة",guideControlsText:"قائمة اللغة تغيّر لغة الواجهة، وزر 🌙 / ☀️ يبدّل بين الوضع الفاتح والداكن، والتبويبات تنقلك بين الأدوات. رسالة الحفظ تؤكد أن بيانات السيرة حُفظت في هذا المتصفح.",guideCVTitle:"شرح أدوات السيرة الذاتية",guideCV1:"لون القالب: يغيّر لون العناوين والتفاصيل في معاينة السيرة.",guideCV2:"الصورة الشخصية: اختيارية؛ ارفع صورة PNG أو JPG أو WebP لا يتجاوز حجمها 2 ميغابايت.",guideCV3:"الاسم والمسمى والبريد والهاتف والمدينة: معلومات التواصل والتعريف بك.",guideCV4:"الملخص والخبرة والتعليم والمهارات: اكتب معلومات مختصرة وصادقة ومرتبطة بالوظيفة.",guideCV5:"مسح البيانات: يحذف بيانات السيرة المحفوظة في هذا المتصفح بعد تأكيدك.",guideCLTitle:"شرح رسالة التغطية",guideCLText:"اكتب اسمك واسم الشركة والمسمى الوظيفي ونقاط قوتك، ثم اضغط إنشاء الرسالة. راجع النص وعدّله قبل إرساله، وزر نسخ الرسالة ينسخ النص لتلصقه في طلب الوظيفة.",guideInterviewTitle:"شرح التدريب للمقابلة",guideInterviewText:"الأسئلة أمثلة شائعة للتدرب وليست أسئلة مضمونة من شركة بعينها. افتح السؤال واقرأ النصيحة، ثم حضّر إجابة من تجربتك الحقيقية.",guidePrivacyTitle:"الخصوصية وحدود الخدمة",guidePrivacyText:"بيانات السيرة تُحفظ محليًا في متصفحك على هذا الجهاز. لا يوجد حساب مستخدم أو إرسال تلقائي للشركات أو ذكاء اصطناعي. إذا حذفت بيانات المتصفح أو استخدمت جهازًا آخر فقد لا تجد بياناتك. لا تضع معلومات شديدة الحساسية.",guideStartButton:"ابدأ إنشاء سيرتي الذاتية",tabCV:"السيرة الذاتية",tabCL:"رسالة التغطية",tabInt:"التدرب للمقابلة",cvEditor:"بيانات السيرة الذاتية",
+  adTop:"مساحة إعلانية — غير مفعّلة",adBottom:"مساحة إعلانية — غير مفعّلة",tabGuide:"دليل الاستخدام",guideTitle:"دليل استخدام Career Hub",guideIntro:"هذا الدليل يشرح لك من أين تبدأ، وماذا يفعل كل قسم وزر في الموقع.",guideStartTitle:"ابدأ من هنا",guideStart1:"افتح تبويب السيرة الذاتية واملأ بياناتك الأساسية.",guideStart2:"راقب المعاينة المباشرة؛ تتغير كلما كتبت أو عدّلت معلومة.",guideStart3:"استخدم زر طباعة / حفظ PDF، ثم اختر Save as PDF أو حفظ كملف PDF من نافذة الطباعة.",guideStart4:"انتقل إلى رسالة التغطية، واكتب اسمك والشركة والوظيفة ونقاط قوتك، ثم اضغط إنشاء الرسالة.",guideStart5:"افتح التدريب للمقابلة، واضغط أي سؤال لقراءة نصيحة تساعدك على إعداد إجابتك.",guideControlsTitle:"الأزرار العامة",guideControlsText:"قائمة اللغة تغيّر لغة الواجهة، وزر 🌙 / ☀️ يبدّل بين الوضع الفاتح والداكن، والتبويبات تنقلك بين الأدوات. رسالة الحفظ تؤكد أن بيانات السيرة حُفظت في هذا المتصفح.",guideCVTitle:"شرح أدوات السيرة الذاتية",guideCV1:"لون القالب: يغيّر لون العناوين والتفاصيل في معاينة السيرة.",guideCV2:"الصورة الشخصية: اختيارية؛ ارفع صورة PNG أو JPG أو WebP لا يتجاوز حجمها 2 ميغابايت.",guideCV3:"الاسم والمسمى والبريد والهاتف والمدينة: معلومات التواصل والتعريف بك.",guideCV4:"الملخص والخبرة والتعليم والمهارات: اكتب معلومات مختصرة وصادقة ومرتبطة بالوظيفة.",guideCV5:"مسح البيانات: يحذف بيانات السيرة المحفوظة في هذا المتصفح بعد تأكيدك. يمكنك أيضًا اختيار تصميم وإضافة روابط ومشاريع وشهادات ولغات.",guideCLTitle:"شرح رسالة التغطية",guideCLText:"اكتب اسمك واسم الشركة والمسمى الوظيفي ونقاط قوتك، ثم اضغط إنشاء الرسالة. راجع النص وعدّله قبل إرساله، وزر نسخ الرسالة ينسخ النص لتلصقه في طلب الوظيفة.",guideInterviewTitle:"شرح التدريب للمقابلة",guideInterviewText:"الأسئلة أمثلة شائعة للتدرب وليست أسئلة مضمونة من شركة بعينها. افتح السؤال واقرأ النصيحة، ثم حضّر إجابة من تجربتك الحقيقية.",guidePrivacyTitle:"الخصوصية وحدود الخدمة",guidePrivacyText:"بيانات السيرة تُحفظ محليًا في متصفحك على هذا الجهاز. لا يوجد حساب مستخدم أو إرسال تلقائي للشركات أو ذكاء اصطناعي. إذا حذفت بيانات المتصفح أو استخدمت جهازًا آخر فقد لا تجد بياناتك. لا تضع معلومات شديدة الحساسية.",guideStartButton:"ابدأ إنشاء سيرتي الذاتية",tabCV:"السيرة الذاتية",tabCL:"رسالة التغطية",tabInt:"التدرب للمقابلة",cvEditor:"بيانات السيرة الذاتية",
   lblColor:"لون القالب",lblPhoto:"الصورة الشخصية (اختياري)",photoHint:"PNG أو JPG أو WebP، بحد أقصى 2 ميغابايت.",lblName:"الاسم الكامل",lblTitle:"المسمى الوظيفي",lblEmail:"البريد الإلكتروني",lblPhone:"رقم الهاتف",lblCity:"المدينة، الدولة",lblSummary:"الملخص المهني",lblExp:"الخبرة العملية",lblEdu:"التعليم",lblSkills:"المهارات (افصل بينها بفاصلة)",
   btnDownload:"طباعة / حفظ PDF",btnClear:"مسح البيانات",previewTitle:"معاينة مباشرة",previewHint:"تتحدث تلقائيًا",clEditor:"إنشاء رسالة تغطية",lblClName:"اسمك",lblClCompany:"اسم الشركة",lblClRole:"المسمى الوظيفي",lblClPoints:"نقاط القوة (سطر لكل نقطة)",btnGenerate:"إنشاء الرسالة",btnCopy:"نسخ الرسالة",clPreview:"معاينة الرسالة",
   intTitle:"أسئلة مقابلات العمل حسب الوظيفة",intIntro:"اختر المجال الأقرب للوظيفة التي تتقدم إليها، ثم افتح الأسئلة لقراءة ما قد يُطرح ونصيحة للتحضير.",jobCategoryLabel:"ما الوظيفة أو المجال الذي تستعد لمقابلته؟",jobCategoryNote:"الأسئلة تدريبية مبنية على أنماط شائعة في المجال، وليست أسئلة مؤكدة من شركة محددة.",privacy:"تُحفظ بياناتك محليًا في هذا المتصفح. لا تُرسل السيرة الذاتية إلى خادم بواسطة هذا النموذج.",
@@ -219,7 +286,7 @@ const translations={
  },
  en:{
   eyebrow:"Your career tools in one place",heroTitle:"Present yourself with confidence.",heroText:"Build your CV, write a cover letter, and prepare for job interviews with simple tools.",
-  adTop:"Ad placement — inactive",adBottom:"Ad placement — inactive",tabGuide:"User guide",guideTitle:"Career Hub user guide",guideIntro:"This guide explains where to start and what each section and button does.",guideStartTitle:"Start here",guideStart1:"Open the CV Builder tab and enter your basic details.",guideStart2:"Watch the live preview; it updates as you type or edit information.",guideStart3:"Choose Print / Save PDF, then select Save as PDF in your browser print dialog.",guideStart4:"Open Cover Letter, enter your name, company, role and strengths, then choose Generate letter.",guideStart5:"Open Interview Prep and select a question to read a tip for preparing your answer.",guideControlsTitle:"General controls",guideControlsText:"The language menu changes the interface language. The 🌙 / ☀️ button switches between light and dark mode. The tabs move between tools. The save message confirms that your CV details were stored in this browser.",guideCVTitle:"CV builder controls",guideCV1:"Template color: changes the accent color in your CV preview.",guideCV2:"Profile photo: optional; upload a PNG, JPG or WebP image up to 2 MB.",guideCV3:"Name, title, email, phone and city: your identity and contact details.",guideCV4:"Summary, experience, education and skills: enter concise, truthful details relevant to the role.",guideCV5:"Clear details: removes the CV saved in this browser after confirmation.",guideCLTitle:"Cover letter",guideCLText:"Enter your name, company, job title and strengths, then choose Generate letter. Review and edit the text before sending it. Copy letter copies it so you can paste it into an application.",guideInterviewTitle:"Interview practice",guideInterviewText:"These are common practice examples, not guaranteed questions from a particular employer. Open a question, read the tip and prepare an answer from your real experience.",guidePrivacyTitle:"Privacy and limitations",guidePrivacyText:"Your CV details are stored locally in this browser on this device. There is no user account, automatic job application or AI service. If browser data is cleared or you switch devices, your saved details may not be available. Do not enter highly sensitive information.",guideStartButton:"Start building my CV",tabCV:"CV Builder",tabCL:"Cover Letter",tabInt:"Interview Prep",cvEditor:"CV details",
+  adTop:"Ad placement — inactive",adBottom:"Ad placement — inactive",tabGuide:"User guide",guideTitle:"Career Hub user guide",guideIntro:"This guide explains where to start and what each section and button does.",guideStartTitle:"Start here",guideStart1:"Open the CV Builder tab and enter your basic details.",guideStart2:"Watch the live preview; it updates as you type or edit information.",guideStart3:"Choose Print / Save PDF, then select Save as PDF in your browser print dialog.",guideStart4:"Open Cover Letter, enter your name, company, role and strengths, then choose Generate letter.",guideStart5:"Open Interview Prep and select a question to read a tip for preparing your answer.",guideControlsTitle:"General controls",guideControlsText:"The language menu changes the interface language. The 🌙 / ☀️ button switches between light and dark mode. The tabs move between tools. The save message confirms that your CV details were stored in this browser.",guideCVTitle:"CV builder controls",guideCV1:"Template color: changes the accent color in your CV preview.",guideCV2:"Profile photo: optional; upload a PNG, JPG or WebP image up to 2 MB.",guideCV3:"Name, title, email, phone and city: your identity and contact details.",guideCV4:"Summary, experience, education and skills: enter concise, truthful details relevant to the role.",guideCV5:"Clear details removes the CV saved in this browser after confirmation. You can also choose a layout and add links, projects, certifications and languages.",guideCLTitle:"Cover letter",guideCLText:"Enter your name, company, job title and strengths, then choose Generate letter. Review and edit the text before sending it. Copy letter copies it so you can paste it into an application.",guideInterviewTitle:"Interview practice",guideInterviewText:"These are common practice examples, not guaranteed questions from a particular employer. Open a question, read the tip and prepare an answer from your real experience.",guidePrivacyTitle:"Privacy and limitations",guidePrivacyText:"Your CV details are stored locally in this browser on this device. There is no user account, automatic job application or AI service. If browser data is cleared or you switch devices, your saved details may not be available. Do not enter highly sensitive information.",guideStartButton:"Start building my CV",tabCV:"CV Builder",tabCL:"Cover Letter",tabInt:"Interview Prep",cvEditor:"CV details",
   lblColor:"Template color",lblPhoto:"Profile photo (optional)",photoHint:"PNG, JPG or WebP, maximum 2 MB.",lblName:"Full name",lblTitle:"Job title",lblEmail:"Email",lblPhone:"Phone",lblCity:"City, Country",lblSummary:"Professional summary",lblExp:"Work experience",lblEdu:"Education",lblSkills:"Skills (comma-separated)",
   btnDownload:"Print / Save PDF",btnClear:"Clear details",previewTitle:"Live preview",previewHint:"Updates automatically",clEditor:"Create a cover letter",lblClName:"Your name",lblClCompany:"Company name",lblClRole:"Job title",lblClPoints:"Key strengths (one per line)",btnGenerate:"Generate letter",btnCopy:"Copy letter",clPreview:"Letter preview",
   intTitle:"Interview questions by job",intIntro:"Choose the closest role, then open a question to see what may be asked and how to prepare.",jobCategoryLabel:"Which job or field are you preparing for?",jobCategoryNote:"These practice questions reflect common role-related themes; they are not confirmed questions from a specific employer.",privacy:"Your details are stored locally in this browser. This tool does not send your CV to a server.",
@@ -236,20 +303,102 @@ const translations={
   q:[["Parlez-moi de vous.","Présentez brièvement votre parcours, votre expérience ou formation et les compétences utiles pour ce poste."],["Quelles sont vos qualités ?","Choisissez deux ou trois qualités pertinentes et illustrez chacune par un exemple concret."],["Quel point faible cherchez-vous à améliorer ?","Choisissez un point réel mais non essentiel au poste et expliquez vos efforts pour progresser."],["Pourquoi souhaitez-vous travailler chez nous ?","Montrez ce que vous connaissez de l’entreprise et comment vous pourriez contribuer."],["Parlez-nous d’un défi rencontré.","Présentez la situation, votre mission, vos actions et le résultat. Expliquez ce que vous avez appris."],["Comment géreriez-vous un client mécontent ?","Écoutez sans interrompre, reconnaissez son problème, présentez les solutions possibles et assurez le suivi."],["Comment hiérarchisez-vous plusieurs tâches urgentes ?","Expliquez comment vous comparez l’impact et les délais et comment vous communiquez les priorités."],["Comment limiter les erreurs dans des documents comptables ?","Parlez de la vérification des pièces, du rapprochement des chiffres, de la documentation et d’une seconde vérification si nécessaire."],["Comment expliquer un problème technique à une personne non spécialiste ?","Employez des mots simples, expliquez les conséquences et les prochaines étapes sans jargon inutile."]]
  }
 };
-const ids=["name","title","email","phone","city","summary","exp","edu","skills"];
+
+const extraTranslations={
+ ar:{
+  emptyPreview:"ستظهر معاينة سيرتك الذاتية هنا.",interviewDisclaimer:"الأسئلة للتدريب والاستعداد؛ تختلف المقابلات حسب الشركة والبلد ومستوى الخبرة.",
+  lblTemplate:"تصميم السيرة",templateClassic:"كلاسيكي",templateModern:"عصري",templateCompact:"مختصر",
+  lblWebsite:"الموقع أو معرض الأعمال",lblLinkedIn:"رابط LinkedIn",lblLanguages:"اللغات",lblCertifications:"الشهادات والدورات",lblProjects:"المشاريع والإنجازات",
+  secLanguages:"اللغات",secCertifications:"الشهادات والدورات",secProjects:"المشاريع والإنجازات",
+  practiceTitle:"تدرّب على إجابتك",practiceIntro:"اكتب إجابتك أو تدرّب عليها. لا تُرسل ملاحظاتك إلى خادم.",practicePlaceholder:"اكتب إجابتك هنا...",wordCount:"كلمة",clPreviewPlaceholder:"ستظهر رسالة التغطية هنا ويمكنك تعديلها قبل النسخ.",
+  linkAbout:"عن الموقع",linkContact:"اتصل بنا",linkPrivacy:"الخصوصية",linkTerms:"الشروط",close:"إغلاق",requiredFields:"يرجى إدخال الاسم واسم الشركة والمسمى الوظيفي قبل إنشاء الرسالة.",
+  saveError:"تعذر الحفظ. جرّب صورة أصغر أو قلّل البيانات.",
+  aboutTitle:"عن Career Hub",aboutText:"Career Hub مجموعة أدوات مجانية لمساعدتك على إعداد سيرة ذاتية، وصياغة رسالة تغطية، والتدرّب على مقابلات العمل. تعمل الأدوات الحالية داخل متصفحك ولا تتطلب إنشاء حساب.",aboutListTitle:"ما الذي يقدمه الموقع؟",aboutList:["منشئ سيرة ذاتية مع معاينة مباشرة وثلاثة تصاميم.","منشئ رسالة تغطية قابلة للتحرير والنسخ.","أسئلة تدريبية حسب مجالات وظيفية مختلفة."],
+  contactTitle:"اتصل بنا",contactText:"للاستفسارات أو الإبلاغ عن مشكلة، راسلنا عبر البريد الإلكتروني التالي:",contactNote:"يرجى عدم إرسال كلمات المرور أو الوثائق الحساسة عبر البريد الإلكتروني.",
+  privacyTitle:"سياسة الخصوصية",privacyIntro:"نحترم خصوصيتك ونوضح هنا كيفية تعامل النسخة الحالية من Career Hub مع المعلومات.",privacyList:["تُحفظ بيانات السيرة الذاتية في التخزين المحلي للمتصفح على جهازك.","لا ينشئ الموقع حسابًا ولا يرسل السيرة الذاتية إلى خادم أو صاحب عمل.","الصورة التي ترفعها تُستخدم في معاينة السيرة وتُحفظ محليًا ضمن بيانات المتصفح.","قد يؤدي حذف بيانات المتصفح أو تغيير الجهاز إلى فقدان البيانات المحفوظة.","لا تدخل معلومات شديدة الحساسية. إذا استخدمت روابط خارجية، فراجع سياسات تلك الخدمات."],privacyUpdate:"تاريخ آخر تحديث: 26 نوفمبر 2026.",
+  termsTitle:"شروط الاستخدام",termsIntro:"باستخدام Career Hub فإنك توافق على الشروط التالية:",termsList:["الأدوات مجانية ومقدمة للمساعدة والتنظيم، ولا تضمن الحصول على وظيفة أو مقابلة.","أنت مسؤول عن دقة المعلومات التي تدخلها وعن مراجعة السيرة والرسائل قبل إرسالها.","أسئلة المقابلات أمثلة تدريبية وليست أسئلة مؤكدة من جهة توظيف.","الموقع الحالي لا يقدم خدمة توظيف أو تقديم تلقائي للوظائف أو استشارة قانونية أو مهنية مضمونة.","قد تتغير الأدوات أو تتوقف مؤقتًا أثناء التطوير."],termsUpdate:"تاريخ آخر تحديث: 26 نوفمبر 2026."
+ },
+ en:{
+  emptyPreview:"Your CV preview will appear here.",interviewDisclaimer:"These questions are for practice; interviews vary by employer, country and experience level.",
+  lblTemplate:"CV layout",templateClassic:"Classic",templateModern:"Modern",templateCompact:"Compact",
+  lblWebsite:"Website / Portfolio",lblLinkedIn:"LinkedIn URL",lblLanguages:"Languages",lblCertifications:"Certifications",lblProjects:"Projects / Achievements",
+  secLanguages:"Languages",secCertifications:"Certifications",secProjects:"Projects & Achievements",
+  practiceTitle:"Practice your answer",practiceIntro:"Write or rehearse your own answer. Your notes are not sent to a server.",practicePlaceholder:"Write your answer here...",wordCount:"words",clPreviewPlaceholder:"Your cover letter will appear here. You can edit it before copying.",
+  linkAbout:"About",linkContact:"Contact",linkPrivacy:"Privacy",linkTerms:"Terms",close:"Close",requiredFields:"Please enter your name, company and job title before generating the letter.",
+  saveError:"Could not save. Try a smaller photo or remove some data.",
+  aboutTitle:"About Career Hub",aboutText:"Career Hub is a free set of tools to help you prepare a CV, draft a cover letter and practise for job interviews. The current tools run in your browser and do not require an account.",aboutListTitle:"What the site offers",aboutList:["A CV builder with live preview and three layouts.","An editable, copyable cover letter draft tool.","Practice interview questions across different job fields."],
+  contactTitle:"Contact us",contactText:"For questions or to report a problem, email us at:",contactNote:"Please do not send passwords or sensitive documents by email.",
+  privacyTitle:"Privacy policy",privacyIntro:"We respect your privacy. This page explains how the current version of Career Hub handles information.",privacyList:["CV details are stored in your browser's local storage on your device.","The site does not create accounts or send your CV to a server or employer.","An uploaded photo is used in the CV preview and stored locally with your browser data.","Clearing browser data or changing devices may cause saved information to be lost.","Do not enter highly sensitive information. For external links, review the other service's privacy policy."],privacyUpdate:"Last updated: 26 November 2026.",
+  termsTitle:"Terms of use",termsIntro:"By using Career Hub, you agree to the following terms:",termsList:["The tools are free and intended to assist with preparation; they do not guarantee a job or interview.","You are responsible for the accuracy of the information you enter and for reviewing documents before sending them.","Interview questions are practice examples, not confirmed questions from an employer.","The current site does not provide recruitment, automatic job applications, legal advice or guaranteed professional advice.","Tools may change or be temporarily unavailable during development."],termsUpdate:"Last updated: 26 November 2026."
+ },
+ fr:{
+  emptyPreview:"L’aperçu de votre CV apparaîtra ici.",interviewDisclaimer:"Ces questions servent à s’entraîner ; les entretiens varient selon l’employeur, le pays et l’expérience.",
+  lblTemplate:"Mise en page du CV",templateClassic:"Classique",templateModern:"Moderne",templateCompact:"Compacte",
+  lblWebsite:"Site web / Portfolio",lblLinkedIn:"Lien LinkedIn",lblLanguages:"Langues",lblCertifications:"Certifications",lblProjects:"Projets / Réalisations",
+  secLanguages:"Langues",secCertifications:"Certifications",secProjects:"Projets et réalisations",
+  practiceTitle:"Entraînez votre réponse",practiceIntro:"Rédigez ou répétez votre réponse. Vos notes ne sont pas envoyées à un serveur.",practicePlaceholder:"Écrivez votre réponse ici...",wordCount:"mots",clPreviewPlaceholder:"Votre lettre apparaîtra ici. Vous pourrez la modifier avant de la copier.",
+  linkAbout:"À propos",linkContact:"Contact",linkPrivacy:"Confidentialité",linkTerms:"Conditions",close:"Fermer",requiredFields:"Veuillez saisir votre nom, le nom de l’entreprise et le poste avant de générer la lettre.",
+  saveError:"Enregistrement impossible. Essayez une image plus petite ou réduisez les données.",
+  aboutTitle:"À propos de Career Hub",aboutText:"Career Hub est un ensemble d’outils gratuits pour préparer un CV, rédiger une lettre de motivation et s’entraîner aux entretiens. Les outils actuels fonctionnent dans votre navigateur sans compte.",aboutListTitle:"Les outils proposés",aboutList:["Un créateur de CV avec aperçu direct et trois mises en page.","Un outil de lettre de motivation modifiable et copiable.","Des questions d’entraînement pour différents métiers."],
+  contactTitle:"Nous contacter",contactText:"Pour toute question ou pour signaler un problème, écrivez-nous à :",contactNote:"N’envoyez pas de mots de passe ni de documents sensibles par e-mail.",
+  privacyTitle:"Politique de confidentialité",privacyIntro:"Nous respectons votre vie privée. Cette page explique comment la version actuelle de Career Hub traite les informations.",privacyList:["Les données du CV sont stockées localement dans le navigateur sur votre appareil.","Le site ne crée pas de compte et n’envoie pas votre CV à un serveur ou à un employeur.","La photo téléversée sert à l’aperçu du CV et reste stockée localement dans les données du navigateur.","L’effacement des données du navigateur ou le changement d’appareil peut entraîner la perte des informations enregistrées.","N’entrez pas d’informations très sensibles. Pour les liens externes, consultez la politique du service concerné."],privacyUpdate:"Dernière mise à jour : 26 novembre 2026.",
+  termsTitle:"Conditions d’utilisation",termsIntro:"En utilisant Career Hub, vous acceptez les conditions suivantes :",termsList:["Les outils sont gratuits et servent à vous aider ; ils ne garantissent ni emploi ni entretien.","Vous êtes responsable de l’exactitude des informations saisies et de la relecture des documents avant envoi.","Les questions d’entretien sont des exemples d’entraînement et ne sont pas confirmées par un employeur.","Le site actuel ne fournit ni recrutement, ni candidature automatique, ni conseil juridique ou professionnel garanti.","Les outils peuvent évoluer ou être temporairement indisponibles pendant le développement."],termsUpdate:"Dernière mise à jour : 26 novembre 2026."
+ }
+};
+Object.keys(translations).forEach(lang=>Object.assign(translations[lang],extraTranslations[lang]));
+
+const ids=["name","title","email","phone","city","website","linkedin","summary","exp","edu","skills","languages","certifications","projects"];
 let photoData="";
 let currentLang="ar";
 const $=id=>document.getElementById(id);
 function tr(key){return translations[currentLang][key]||key}
+
+function showInfoPage(page){
+ const t=translations[currentLang],root=$("info-content");root.replaceChildren();
+ const p=document.createElement("p"),h=document.createElement("h3"),list=document.createElement("ul");
+ if(page==="about"){
+  $("info-title").textContent=t.aboutTitle;p.textContent=t.aboutText;root.append(p);h.textContent=t.aboutListTitle;root.append(h);
+  t.aboutList.forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li)});root.append(list);
+ }else if(page==="contact"){
+  $("info-title").textContent=t.contactTitle;p.textContent=t.contactText;root.append(p);
+  const a=document.createElement("a");a.href="mailto:project2003g@gmail.com";a.textContent="project2003g@gmail.com";root.append(a);
+  const note=document.createElement("p");note.textContent=t.contactNote;root.append(note);
+ }else if(page==="privacy"){
+  $("info-title").textContent=t.privacyTitle;p.textContent=t.privacyIntro;root.append(p);
+  t.privacyList.forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li)});root.append(list);
+  const date=document.createElement("p");date.textContent=t.privacyUpdate;root.append(date);
+ }else if(page==="terms"){
+  $("info-title").textContent=t.termsTitle;p.textContent=t.termsIntro;root.append(p);
+  t.termsList.forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li)});root.append(list);
+  const date=document.createElement("p");date.textContent=t.termsUpdate;root.append(date);
+ }
+ $("info-modal").classList.add("open");$("info-close").focus();
+}
+document.querySelectorAll("[data-info]").forEach(b=>b.addEventListener("click",()=>showInfoPage(b.dataset.info)));
+$("info-close").addEventListener("click",()=>$("info-modal").classList.remove("open"));
+$("info-modal").addEventListener("click",e=>{if(e.target===$("info-modal"))$("info-modal").classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("info-modal").classList.remove("open")});
+
+
+const pageMeta={
+ ar:{title:"Career Hub | أدوات مجانية للسيرة الذاتية والمقابلات",description:"أنشئ سيرة ذاتية ورسالة تغطية وتدرّب على مقابلات العمل مجانًا."},
+ en:{title:"Career Hub | Free CV, Cover Letter & Interview Tools",description:"Build a CV, draft a cover letter and practise job interviews with free career tools."},
+ fr:{title:"Career Hub | Outils gratuits pour CV et entretiens",description:"Créez un CV, rédigez une lettre de motivation et entraînez-vous aux entretiens gratuitement."}
+};
+
 function applyLanguage(lang){
  currentLang=translations[lang]?lang:"ar";
  document.documentElement.lang=currentLang;
  document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+ document.title=pageMeta[currentLang].title;
+ document.querySelector('meta[name="description"]').content=pageMeta[currentLang].description;
  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(translations[currentLang][k])el.textContent=translations[currentLang][k]});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const k=el.dataset.i18nPlaceholder;if(translations[currentLang][k])el.placeholder=translations[currentLang][k]});
  $("lang-select").value=currentLang;
  renderCV();
  buildQuestions();
- if($("cl-preview").textContent.trim())generateCL();
+ updatePracticeCount();
+ /* Keep the user-editable cover letter unchanged when switching languages. */
  try{localStorage.setItem("careerhub-lang",currentLang)}catch(e){}
 }
 function switchTab(id){
@@ -270,32 +419,38 @@ function appendText(parent,tag,text,className){
  parent.appendChild(el);return el;
 }
 function renderCV(){
- const preview=$("cv-preview");preview.replaceChildren();preview.style.setProperty("--cv-accent",$("cv-color").value);
+ const preview=$("cv-preview");preview.replaceChildren();
+ preview.classList.remove("template-classic","template-modern","template-compact");
+ preview.classList.add("template-"+($("cv-template").value||"classic"));
+ preview.style.setProperty("--cv-accent",$("cv-color").value);
  const top=document.createElement("div");top.className="cv-top";
- if(photoData){const img=document.createElement("img");img.src=photoData;img.alt="Profile photo";img.className="cv-photo";top.appendChild(img)}
+ if(photoData){const img=document.createElement("img");img.src=photoData;img.alt=tr("lblPhoto");img.className="cv-photo";top.appendChild(img)}
  const nameBox=document.createElement("div");
  appendText(nameBox,"h1",$("name").value.trim()||tr("phName"),"cv-name");
  appendText(nameBox,"div",$("title").value.trim(),"cv-job");
  top.appendChild(nameBox);preview.appendChild(top);
  const contacts=[$("email").value.trim(),$("phone").value.trim(),$("city").value.trim()].filter(Boolean);
  if(contacts.length)appendText(preview,"div",contacts.join("  •  "),"cv-contact");
- const sections=[["secSummary","summary"],["secExp","exp"],["secEdu","edu"]];
+ const links=[$("website").value.trim(),$("linkedin").value.trim()].filter(Boolean);
+ if(links.length)appendText(preview,"div",links.join("  •  "),"cv-links");
+ const sections=[["secSummary","summary"],["secExp","exp"],["secEdu","edu"],["secProjects","projects"],["secCertifications","certifications"],["secLanguages","languages"]];
  sections.forEach(([label,id])=>{const value=$(id).value.trim();if(!value)return;const sec=document.createElement("section");sec.className="cv-section";appendText(sec,"h3",tr(label));appendText(sec,"p",value);preview.appendChild(sec)});
  const skills=$("skills").value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
  if(skills.length){const sec=document.createElement("section");sec.className="cv-section";appendText(sec,"h3",tr("secSkills"));const list=document.createElement("div");list.className="skill-list";skills.forEach(s=>appendText(list,"span",s,"skill"));sec.appendChild(list);preview.appendChild(sec)}
 }
-function collectCV(){const data={};ids.forEach(id=>data[id]=$(id).value);data.photo=photoData;data.color=$("cv-color").value;return data}
+function collectCV(){const data={};ids.forEach(id=>data[id]=$(id).value);data.photo=photoData;data.color=$("cv-color").value;data.template=$("cv-template").value;return data}
 let saveTimer;
 function saveCV(){
  clearTimeout(saveTimer);
  saveTimer=setTimeout(()=>{
   try{localStorage.setItem("careerhub-cv",JSON.stringify(collectCV()));$("save-status").textContent=tr("saved")}
-  catch(e){$("save-status").textContent=""}
+  catch(e){$("save-status").textContent=tr("saveError")}
  },250);
 }
 function updateCV(){renderCV();saveCV()}
 ids.forEach(id=>$(id).addEventListener("input",updateCV));
 $("cv-color").addEventListener("input",updateCV);
+$("cv-template").addEventListener("change",updateCV);
 $("photo").addEventListener("change",e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
  const allowed=["image/jpeg","image/png","image/webp"];
@@ -319,12 +474,12 @@ function generateCL(){
  if(currentLang==="ar")letter=`السادة/ فريق التوظيف في ${company}،\n\nأتقدم إليكم بطلب الترشح لوظيفة ${role}. أرى أن مهاراتي وخبراتي يمكن أن تساعدني على أداء مسؤوليات هذا الدور، ومن أبرز نقاط قوتي:\n${points.length?points.map(x=>"• "+x).join("\n"):"• أضف نقاط قوتك وخبراتك ذات الصلة هنا."}\n\nيسعدني أن تتاح لي فرصة مناقشة كيفية مساهمتي في فريقكم.\n\nمع خالص التحية،\n${name}`;
  else if(currentLang==="fr")letter=`Madame, Monsieur,\n\nJe souhaite vous présenter ma candidature au poste de ${role} au sein de ${company}. Mes compétences et mon expérience pourraient contribuer aux missions de ce poste. Voici quelques-uns de mes points forts :\n${points.length?points.map(x=>"• "+x).join("\n"):"• Ajoutez ici vos compétences et expériences pertinentes."}\n\nJe serais heureux(se) de pouvoir échanger avec vous sur ma candidature.\n\nCordialement,\n${name}`;
  else letter=`Dear Hiring Team at ${company},\n\nI am writing to apply for the ${role} position. I believe my skills and experience could help me contribute to this role. Some of my key strengths include:\n${points.length?points.map(x=>"• "+x).join("\n"):"• Add your relevant strengths and experience here."}\n\nI would welcome the opportunity to discuss how I could contribute to your team.\n\nSincerely,\n${name}`;
- $("cl-preview").textContent=letter;$("cl-status").textContent="";
+ $("cl-preview").value=letter;$("cl-status").textContent="";
 }
 $("generate-cl").addEventListener("click",generateCL);
 $("copy-cl").addEventListener("click",async()=>{
- if(!$("cl-preview").textContent.trim())generateCL();
- const text=$("cl-preview").textContent;
+ if(!$("cl-preview").value.trim())generateCL();
+ const text=$("cl-preview").value;
  try{
   if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(text)}
   else{
@@ -398,10 +553,18 @@ function buildQuestions(){
 }
 $("job-category").addEventListener("change",buildQuestions);
 
+
+function updatePracticeCount(){
+ const count=$("practice-answer").value.trim().split(/\s+/).filter(Boolean).length;
+ $("practice-count").textContent=count+" "+tr("wordCount");
+}
+$("practice-answer").addEventListener("input",updatePracticeCount);
+
 function loadSaved(){
  try{
   const saved=JSON.parse(localStorage.getItem("careerhub-cv")||"null");
-  if(saved){ids.forEach(id=>$(id).value=typeof saved[id]==="string"?saved[id]:"");photoData=typeof saved.photo==="string"?saved.photo:"";if(/^#[0-9a-f]{6}$/i.test(saved.color||""))$("cv-color").value=saved.color}
+  if(saved){ids.forEach(id=>$(id).value=typeof saved[id]==="string"?saved[id]:"");photoData=typeof saved.photo==="string"?saved.photo:"";if(/^#[0-9a-f]{6}$/i.test(saved.color||""))$("cv-color").value=saved.color;
+  if(["classic","modern","compact"].includes(saved.template))$("cv-template").value=saved.template}
   const theme=localStorage.getItem("careerhub-theme");if(theme==="dark"||theme==="light"){document.documentElement.dataset.theme=theme;$("theme-btn").textContent=theme==="dark"?"☀️":"🌙"}
   const lang=localStorage.getItem("careerhub-lang");if(lang&&translations[lang])currentLang=lang;
  }catch(e){}
@@ -411,4 +574,4 @@ $("year").textContent=new Date().getFullYear();
 loadSaved();
 </script>
 </body>
-</html>
+ </html>
