@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="color-scheme" content="light dark">
+<title>Career Hub | Free CV, Cover Letter & Interview Tools</title>
+<meta name="description" content="Build a CV, draft a cover letter and practise job interviews with free career tools.">
+<meta name="application-name" content="Career Hub">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Career Hub | Free CV, Cover Letter & Interview Tools">
+<meta property="og:description" content="Build a CV, draft a cover letter and practise job interviews with free career tools.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+:root{--p:#1d4ed8;--pd:#1e40af;--bg:#f3f6fc;--s:#fff;--s2:#eef2ff;--t:#172033;--m:#64748b;--b:#dce3ef;--ok:#15803d;--sh:0 12px 35px rgba(15,23,42,.07)}
+[data-theme=dark]{--bg:#0b1220;--s:#111c2e;--s2:#1b2a43;--t:#edf2fb;--m:#a7b4c8;--b:#293950;--sh:0 12px 35px rgba(0,0,0,.2)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--p) 45%,transparent);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;background:var(--s);color:var(--t);padding:10px;border-radius:8px;z-index:100}.skip:focus{inset-inline-start:8px}
+header{position:sticky;top:0;z-index:10;background:var(--s);border-bottom:1px solid var(--b);padding:12px max(16px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:1.25rem;font-weight:800;color:var(--p);white-space:nowrap}
+.ctl{display:flex;gap:8px}
+.sb,.ls{border:1px solid var(--b);border-radius:10px;background:var(--s);color:var(--t);padding:8px 11px}
+main{max-width:1160px;margin:auto;padding:22px 16px 40px}
+.hero{padding:25px;border-radius:20px;background:linear-gradient(125deg,#10265b,#244fbd 62%,#6d55c8);color:#fff;box-shadow:var(--sh);margin-bottom:16px}
+.hero .ey{font-size:.8rem;opacity:.85;font-weight:700}
+.hero h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2;margin:7px 0}
+.hero p{margin:8px 0 0;max-width:650px;color:#e2eaff}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.tb{border:1px solid var(--b);background:var(--s);color:var(--m);padding:10px 16px;border-radius:11px;font-weight:700}
+.tb.on{background:var(--p);border-color:var(--p);color:#fff}
+.tool{display:none}
+.tool.on{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(320px,1.1fr);gap:18px;align-items:start}
+.panel{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:20px;box-shadow:var(--sh);min-width:0}
+.panel h2{font-size:1.15rem;margin:0 0 12px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+label{display:block;font-weight:700;font-size:.9rem;margin:11px 0 5px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--b);border-radius:9px;background:var(--bg);color:var(--t)}
+textarea{min-height:84px;resize:vertical}
+input[type=color]{height:43px;padding:4px}
+.hint{font-size:.78rem;color:var(--m);margin:5px 0}
+.act{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:800}
+.bp{background:var(--p);color:#fff}.bp:hover{background:var(--pd)}
+.bs{background:var(--s2);color:var(--t);border:1px solid var(--b)}
+.bd{background:#fee2e2;color:#991b1b}
+.chip{border:1px solid var(--b);background:var(--s2);color:var(--t);border-radius:20px;padding:6px 12px;font-size:.8rem;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.rd{margin:10px 0;padding:11px 13px;border:1px solid var(--b);border-radius:11px;background:var(--bg)}
+.rdt{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;font-weight:700;margin-bottom:6px}
+.rtr{height:8px;border-radius:99px;background:var(--s2);overflow:hidden}
+.rf{height:100%;width:0;background:var(--p);transition:width .25s}
+.pv{position:sticky;top:80px}
+#cv{background:#fff;color:#172033;border:1px solid #dbe2ed;border-radius:12px;min-height:600px;padding:32px;overflow-wrap:anywhere;font-family:Arial,sans-serif}
+.cvt{display:flex;align-items:center;gap:18px;border-bottom:3px solid var(--ac,#1d4ed8);padding-bottom:16px}
+.cvp{width:82px;height:82px;object-fit:cover;border-radius:50%;border:3px solid var(--ac,#1d4ed8)}
+.cvn{font-size:1.8rem;font-weight:800;line-height:1.2}
+.cvj{color:var(--ac,#1d4ed8);font-weight:700;margin-top:4px}
+.cvc{color:#536174;font-size:.83rem;margin:12px 0}
+.cvs{margin-top:16px}
+.cvs h3{font-size:1rem;color:var(--ac,#1d4ed8);border-bottom:1px solid #dbe2ed;padding-bottom:5px;margin:0 0 7px}
+.cvs p{white-space:pre-wrap;margin:0;color:#334155;font-size:.9rem}
+.sk{display:flex;flex-wrap:wrap;gap:7px}
+.sk span{background:#eaf1ff;color:#1746a2;border-radius:20px;padding:4px 10px;font-size:.82rem}
+.empty{color:#94a3b8;text-align:center;padding:90px 10px}
+#pdfout{background:#fff;color:#111;border:1px solid #dbe2ed;border-radius:12px;min-height:420px;padding:28px;overflow-wrap:anywhere;line-height:1.6;font-family:Arial,sans-serif}
+.pdfh{margin:0 0 14px;font-size:1.6rem;line-height:1.25}.pdft{white-space:pre-wrap}
+#cv.modern .cvt{background:#f1f5ff;padding:18px;border:0;border-inline-start:5px solid var(--ac);border-radius:8px}
+#cv.compact{padding:24px;font-size:.92rem}#cv.compact .cvs{margin-top:11px}
+#cv.classic .cvt{border-bottom-style:double}
+#clp{min-height:340px;line-height:1.7}
+.q{border:1px solid var(--b);border-radius:11px;margin:10px 0;overflow:hidden}
+.q button{width:100%;text-align:start;background:var(--s2);color:var(--t);border:0;padding:13px;font-weight:800}
+.an{display:none;padding:13px;color:var(--m)}.an.on{display:block}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.vc{border:1px solid var(--b);background:var(--s);border-radius:11px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.vl{text-decoration:none;background:var(--p);color:#fff;padding:7px 11px;border-radius:8px;font-size:.8rem;font-weight:700;text-align:center}
+.yt{margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid var(--b);background:#000;display:none}
+.yt iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.tm{font-size:.82rem;font-weight:700;color:var(--p);padding:5px 10px;border-radius:8px;background:var(--s2)}
+.st{font-size:.82rem;color:var(--ok);min-height:1.3em;margin-top:6px}
+footer{text-align:center;color:var(--m);font-size:.82rem;padding:22px 15px;border-top:1px solid var(--b)}
+.links button{border:0;background:none;color:var(--p);font-weight:700;text-decoration:underline;padding:4px}
+.mb{position:fixed;inset:0;background:rgba(2,8,23,.62);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.mb.on{display:flex}
+.md{background:var(--s);color:var(--t);width:min(720px,100%);max-height:85vh;overflow:auto;border:1px solid var(--b);border-radius:18px;padding:22px}
+.md p,.md li{color:var(--m)}.md a{color:var(--p)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media(max-width:820px){.tool.on{grid-template-columns:1fr}.pv{position:static}}
+@media(max-width:480px){.fg{grid-template-columns:1fr}#cv{padding:20px;min-height:500px}.panel{padding:15px}}
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff!important}
+header,.hero,.tabs,.editor,.ph,footer,.mb,noscript{display:none!important}
+main{max-width:none;padding:0}
+.tool{display:none!important}.tool.on{display:block!important}
+.pv{position:static}.panel{border:0;box-shadow:none;padding:0}
+#cv{border:0;border-radius:0;min-height:0;padding:0}
+#pdfout{border:0;border-radius:0;min-height:0;padding:0}
+#cv.modern .cvt{background:#f1f5ff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip"></a>
+<header>
+<div class="brand">Career Hub</div>
+<div class="ctl">
+<select class="ls" id="lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select>
+<button class="sb" id="theme" type="button" aria-label="Theme">🌙</button>
+</div>
+</header>
+<main id="main">
+<noscript><p>Please enable JavaScript to use Career Hub.</p></noscript>
+<section class="hero">
+<div class="ey" data-i="eyebrow"></div><h1 data-i="heroTitle"></h1><p data-i="heroText"></p>
+</section>
+<nav class="tabs" aria-label="Tools">
+<button class="tb on" data-tab="cv-tool" data-i="tabCV" type="button"></button>
+<button class="tb" data-tab="cl-tool" data-i="tabCL" type="button"></button>
+<button class="tb" data-tab="int-tool" data-i="tabInt" type="button"></button>
+<button class="tb" data-tab="pdf-tool" data-i="tabPdf" type="button"></button>
+<button class="tb" data-tab="guide-tool" data-i="tabGuide" type="button"></button>
+</nav>
+
+<section id="cv-tool" class="tool on">
+<div class="panel editor">
+<h2 data-i="cvEditor"></h2>
+<div class="rd"><div class="rdt"><span id="rl"></span><span class="hint" id="rt" style="margin:0"></span></div><div class="rtr"><div class="rf" id="rf"></div></div></div>
+<div class="row"><span class="hint" data-i="samples" style="margin:0"></span>
+<button class="chip" data-sample="dev" data-i="sDev" type="button"></button>
+<button class="chip" data-sample="acc" data-i="sAcc" type="button"></button>
+<button class="chip" data-sample="cs" data-i="sCs" type="button"></button></div>
+<label for="color" data-i="lblColor"></label><input type="color" id="color" value="#1d4ed8">
+<label for="tpl" data-i="lblTpl"></label>
+<select id="tpl"><option value="classic" data-i="tClassic"></option><option value="modern" data-i="tModern"></option><option value="compact" data-i="tCompact"></option></select>
+<label for="photo" data-i="lblPhoto"></label><input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
+<p class="hint" data-i="photoHint"></p>
+<div class="fg">
+<div><label for="name" data-i="lblName"></label><input id="name" autocomplete="name" maxlength="100"></div>
+<div><label for="title" data-i="lblTitle"></label><input id="title" maxlength="120"></div>
+<div><label for="email" data-i="lblEmail"></label><input id="email" type="email" autocomplete="email" maxlength="254"></div>
+<div><label for="phone" data-i="lblPhone"></label><input id="phone" autocomplete="tel" maxlength="40"></div>
+<div style="grid-column:1/-1"><label for="city" data-i="lblCity"></label><input id="city" maxlength="120"></div>
+<div><label for="website" data-i="lblWeb"></label><input id="website" type="url" inputmode="url" maxlength="500"></div>
+<div><label for="linkedin" data-i="lblLI"></label><input id="linkedin" type="url" inputmode="url" maxlength="500"></div>
+</div>
+<label for="summary" data-i="lblSum"></label><textarea id="summary"></textarea>
+<label for="exp" data-i="lblExp"></label><textarea id="exp"></textarea>
+<label for="edu" data-i="lblEdu"></label><textarea id="edu"></textarea>
+<label for="skills" data-i="lblSkills"></label><textarea id="skills"></textarea>
+<label for="languages" data-i="lblLang"></label><textarea id="languages"></textarea>
+<label for="certifications" data-i="lblCert"></label><textarea id="certifications"></textarea>
+<label for="projects" data-i="lblProj"></label><textarea id="projects"></textarea>
+<div class="act">
+<button class="btn bp" id="print" type="button" data-i="btnPrint"></button>
+<button class="btn bs" id="copycv" type="button" data-i="btnCopyCV"></button>
+<button class="btn bs" id="export" type="button" data-i="btnExport"></button>
+<button class="btn bs" id="import" type="button" data-i="btnImport"></button>
+<input type="file" id="impfile" accept="application/json,.json" style="display:none">
+<button class="btn bd" id="clear" type="button" data-i="btnClear"></button>
+</div>
+<div class="st" id="sv" aria-live="polite"></div>
+</div>
+<div class="panel pv">
+<div class="ph row" style="justify-content:space-between"><h2 style="margin:0" data-i="preview"></h2><span class="hint" data-i="live"></span></div>
+<div id="cv" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="cl-tool" class="tool">
+<div class="panel editor">
+<h2 data-i="clTitle"></h2>
+<label for="clstyle" data-i="lblStyle"></label>
+<select id="clstyle"><option value="formal" data-i="stFormal"></option><option value="modern" data-i="stModern"></option><option value="entry" data-i="stEntry"></option></select>
+<label for="cln" data-i="lblClName"></label><input id="cln">
+<label for="clc" data-i="lblCompany"></label><input id="clc">
+<label for="clr" data-i="lblRole"></label><input id="clr">
+<label for="clpts" data-i="lblPoints"></label><textarea id="clpts"></textarea>
+<div class="act"><button class="btn bp" id="gen" type="button" data-i="btnGen"></button><button class="btn bs" id="copy" type="button" data-i="btnCopy"></button></div>
+<div class="st" id="cls" aria-live="polite"></div>
+</div>
+<div class="panel"><h2 data-i="clPrev"></h2><textarea id="clp" rows="15" data-ph="clPh" aria-label="Cover letter"></textarea></div>
+</section>
+
+<section id="int-tool" class="tool">
+<div class="panel" style="grid-column:1/-1">
+<h2 data-i="intTitle"></h2>
+<p class="hint" data-i="intNote"></p>
+<label for="cat" data-i="lblCat"></label><select id="cat"></select>
+<div class="row"><button class="chip" id="tips" type="button" data-i="btnTips"></button><button class="chip" id="timer" type="button"></button><span class="tm" id="td">01:30</span></div>
+<div id="qs"></div>
+<div class="rd"><h3 style="margin:0 0 6px" data-i="practice"></h3>
+<textarea id="ans" rows="5" data-ph="practicePh"></textarea>
+<div class="hint" id="wc" aria-live="polite" style="text-align:end"></div></div>
+<div class="rd"><h3 style="margin:0 0 6px" data-i="vidTitle"></h3><p class="hint" data-i="vidDesc"></p>
+<div class="vg" id="vg"></div>
+<label for="yturl" data-i="ytLabel"></label>
+<div class="row"><input id="yturl" type="url" data-ph="ytPh" style="flex:1;min-width:210px"><button class="btn bs" id="ytbtn" type="button" data-i="ytBtn"></button></div>
+<div class="st" id="yts" aria-live="polite"></div>
+<div class="yt" id="ytw"><iframe id="yti" title="YouTube" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+</div>
+</section>
+
+<section id="pdf-tool" class="tool">
+<div class="panel editor">
+<h2 data-i="pdfTitle"></h2>
+<p class="hint" data-i="pdfDesc"></p>
+<label for="pdftitle" data-i="pdfTitleLbl"></label><input id="pdftitle" maxlength="150" dir="auto">
+<label for="pdftext" data-i="pdfTextLbl"></label><textarea id="pdftext" rows="12" maxlength="50000" dir="auto" data-ph="pdfTextPh"></textarea>
+<label for="pdfsize" data-i="pdfSize"></label>
+<select id="pdfsize"><option value="14">14</option><option value="12">12</option><option value="16">16</option><option value="18">18</option></select>
+<div class="act"><button class="btn bp" id="pdfprint" type="button" data-i="pdfBtn"></button><button class="btn bd" id="pdfclear" type="button" data-i="pdfClear"></button></div>
+<div class="st" id="pdfs" aria-live="polite"></div>
+<p class="hint" data-i="pdfTip"></p>
+</div>
+<div class="panel pv"><div class="ph row"><h2 style="margin:0" data-i="preview"></h2></div><div id="pdfout" dir="auto" aria-live="polite"></div></div>
+</section>
+
+<section id="guide-tool" class="tool">
+<div class="panel" style="grid-column:1/-1">
+<h2 data-i="guideTitle"></h2>
+<ol id="gl"></ol>
+<div class="act"><button class="btn bp" id="gstart" type="button" data-i="guideBtn"></button></div>
+</div>
+</section>
+</main>
+
+<div class="mb" id="mb" role="dialog" aria-modal="true" aria-labelledby="mt">
+<section class="md"><div class="mh"><h2 id="mt"></h2><button class="sb" id="mc" type="button" data-i="close"></button></div><div id="mbody"></div></section>
+</div>
+
+<footer>
+<p data-i="privacy"></p>
+<div class="row" style="justify-content:center">
+<button class="chip" id="share" type="button" data-i="btnShare"></button>
+<button class="chip" id="invite" type="button" data-i="btnInvite"></button>
+</div>
+<div class="st" id="shs" aria-live="polite"></div>
+<p class="hint" data-i="suggest"></p>
+<nav class="links" aria-label="Info">
+<button type="button" data-info="about" data-i="lAbout"></button>
+<button type="button" data-info="contact" data-i="lContact"></button>
+<button type="button" data-info="privacy" data-i="lPrivacy"></button>
+<button type="button" data-info="terms" data-i="lTerms"></button>
+</nav>
+<p>© <span id="yr"></span> Career Hub <span class="hint">· v2.0</span></p>
+</footer>
+
+<script>
+"use strict";
+const CONTACT_EMAIL="project2003g@gmail.com"; /* غيّره إلى بريد دعم مخصص قبل النشر العام */
+const APP_VERSION="2.0.0";
+const CF_BEACON_TOKEN=""; /* الصق هنا رمز Cloudflare Web Analytics بين علامتي الاقتباس */
+(function(){if(!/^[a-f0-9]{32}$/i.test(CF_BEACON_TOKEN))return;const a=document.createElement("script");a.defer=true;a.src="https://static.cloudflareinsights.com/beacon.min.js";a.setAttribute("data-cf-beacon",JSON.stringify({token:CF_BEACON_TOKEN}));document.head.appendChild(a)})();
+const CL_STYLES=["formal","modern","entry"];
+const MAX_BACKUP_BYTES=3*1024*1024;
+const MAX_FIELD_LENGTH=12000;
+const LI={ar:0,en:1,fr:2};
+const T={
+skip:["انتقل إلى المحتوى الرئيسي","Skip to main content","Aller au contenu principal"],
+eyebrow:["أدواتك المهنية في مكان واحد","Your career tools in one place","Vos outils de carrière au même endroit"],
+heroTitle:["قدّم نفسك بثقة.","Present yourself with confidence.","Présentez-vous avec confiance."],
+heroText:["أنشئ سيرتك الذاتية، اكتب رسالة التغطية، واستعد لمقابلة العمل.","Build your CV, write a cover letter and prepare for interviews.","Créez votre CV, rédigez une lettre et préparez vos entretiens."],
+tabCV:["السيرة الذاتية","CV Builder","Créateur de CV"],tabCL:["رسالة التغطية","Cover Letter","Lettre de motivation"],tabInt:["التدرب للمقابلة","Interview Prep","Entretien"],tabGuide:["دليل الاستخدام","User guide","Guide"],
+tabPdf:["نص إلى PDF","Text to PDF","Texte en PDF"],
+pdfTitle:["حوّل أي نص إلى ملف PDF","Turn any text into a PDF","Transformez un texte en PDF"],
+pdfDesc:["اكتب أو الصق نصك، ثم احفظه كملف PDF. لا يُرفع النص إلى أي خادم ولا يُحفظ.","Type or paste your text, then save it as a PDF. Your text is never uploaded or stored.","Saisissez ou collez votre texte, puis enregistrez-le en PDF. Il n’est ni envoyé ni conservé."],
+pdfTitleLbl:["عنوان المستند (اختياري)","Document title (optional)","Titre du document (facultatif)"],
+pdfTextLbl:["النص","Text","Texte"],
+pdfTextPh:["اكتب أو الصق نصك هنا...","Type or paste your text here...","Saisissez ou collez votre texte ici..."],
+pdfSize:["حجم الخط","Font size","Taille du texte"],
+pdfBtn:["حفظ كملف PDF","Save as PDF","Enregistrer en PDF"],pdfClear:["مسح النص","Clear text","Effacer"],
+pdfEmpty:["ستظهر معاينة المستند هنا.","Your document preview will appear here.","L’aperçu du document apparaîtra ici."],
+pdfNeed:["اكتب نصًا أولًا.","Please write some text first.","Écrivez d’abord un texte."],
+pdfTip:["بعد الضغط ستفتح نافذة الطباعة: اختر «حفظ كملف PDF». على الآيفون: مشاركة ← طباعة ← قرّب المعاينة بإصبعين ← مشاركة ← حفظ في الملفات.","After you press the button, choose “Save as PDF” in the print window. On iPhone: Share → Print → pinch out on the preview → Share → Save to Files.","Après le clic, choisissez « Enregistrer au format PDF ». Sur iPhone : Partager → Imprimer → pincez l’aperçu → Partager → Enregistrer dans Fichiers."],
+cvEditor:["بيانات السيرة الذاتية","CV details","Informations du CV"],
+rdy:["اكتمال السيرة:","CV completeness:","Complétude du CV :"],
+tip0:["أضف الاسم والبيانات الأساسية","Add your name and contact info","Ajoutez nom et coordonnées"],tip1:["أضف الملخص أو الخبرة أو المهارات","Add summary, experience or skills","Ajoutez résumé, expérience ou compétences"],tip2:["السيرة جاهزة للمراجعة والطباعة","Ready to review and save as PDF","Prêt à relire et enregistrer en PDF"],
+samples:["أمثلة سريعة:","Quick samples:","Exemples rapides :"],sDev:["مطور برمجيات","Software Dev","Développeur"],sAcc:["محاسبة","Accounting","Comptabilité"],sCs:["خدمة عملاء","Customer Support","Service client"],
+lblColor:["لون القالب","Template color","Couleur du modèle"],lblTpl:["تصميم السيرة","CV layout","Mise en page"],tClassic:["كلاسيكي","Classic","Classique"],tModern:["عصري","Modern","Moderne"],tCompact:["مختصر","Compact","Compacte"],
+lblPhoto:["الصورة الشخصية (اختياري)","Profile photo (optional)","Photo (facultatif)"],photoHint:["PNG أو JPG أو WebP، بحد أقصى 5 ميغابايت؛ تُضغط الصورة قبل الحفظ.","PNG, JPG or WebP, up to 5 MB; resized before saving.","PNG, JPG ou WebP, jusqu’à 5 Mo ; redimensionnée avant l’enregistrement."],
+lblName:["الاسم الكامل","Full name","Nom complet"],lblTitle:["المسمى الوظيفي","Job title","Intitulé du poste"],lblEmail:["البريد الإلكتروني","Email","E-mail"],lblPhone:["رقم الهاتف","Phone","Téléphone"],lblCity:["المدينة، الدولة","City, Country","Ville, Pays"],
+lblWeb:["الموقع أو معرض الأعمال","Website / Portfolio","Site web / Portfolio"],lblLI:["رابط LinkedIn","LinkedIn URL","Lien LinkedIn"],
+lblSum:["الملخص المهني","Professional summary","Résumé professionnel"],lblExp:["الخبرة العملية","Work experience","Expérience"],lblEdu:["التعليم","Education","Formation"],lblSkills:["المهارات (افصل بينها بفاصلة)","Skills (comma-separated)","Compétences (séparées par des virgules)"],
+lblLang:["اللغات","Languages","Langues"],lblCert:["الشهادات والدورات","Certifications","Certifications"],lblProj:["المشاريع والإنجازات","Projects / Achievements","Projets / Réalisations"],
+btnCopyCV:["نسخ نص السيرة","Copy CV text","Copier le texte du CV"],
+cvCopied:["تم نسخ نص السيرة.","CV text copied.","Texte du CV copié."],
+btnPrint:["طباعة / حفظ PDF","Print / Save PDF","Imprimer / PDF"],btnExport:["تصدير نسخة","Export backup","Exporter"],btnImport:["استيراد نسخة","Import backup","Importer"],btnClear:["مسح البيانات","Clear details","Effacer"],
+preview:["معاينة مباشرة","Live preview","Aperçu en direct"],live:["تتحدث تلقائيًا","Updates automatically","Mise à jour automatique"],
+empty:["ستظهر معاينة سيرتك الذاتية هنا.","Your CV preview will appear here.","L’aperçu de votre CV apparaîtra ici."],
+phName:["الاسم الكامل","Full name","Nom complet"],
+sSum:["الملخص المهني","Professional Summary","Résumé professionnel"],sExp:["الخبرة العملية","Work Experience","Expérience"],sEdu:["التعليم","Education","Formation"],sProj:["المشاريع والإنجازات","Projects & Achievements","Projets et réalisations"],sCert:["الشهادات والدورات","Certifications","Certifications"],sLang:["اللغات","Languages","Langues"],sSk:["المهارات","Skills","Compétences"],
+saved:["تم حفظ التغييرات في هذا المتصفح.","Changes saved in this browser.","Modifications enregistrées dans ce navigateur."],
+saveErr:["تعذر الحفظ. جرّب صورة أصغر أو صدّر نسخة احتياطية.","Could not save. Try a smaller photo or export a backup.","Enregistrement impossible. Essayez une photo plus petite ou exportez une sauvegarde."],
+photoCompressed:["تم تحسين حجم الصورة وحفظها.","Photo resized and saved.","Photo redimensionnée et enregistrée."],
+importTooLarge:["حجم النسخة الاحتياطية كبير جدًا.","Backup file is too large.","Le fichier de sauvegarde est trop volumineux."],
+importInvalid:["ملف النسخة غير صالح أو يحتوي بيانات غير متوقعة.","Backup is invalid or contains unexpected data.","Sauvegarde invalide ou données inattendues."],
+cleared:["تم مسح البيانات.","Your details have been cleared.","Les informations ont été effacées."],
+photoBad:["يرجى اختيار صورة PNG أو JPG أو WebP لا يتجاوز حجمها 5 ميغابايت.","Choose a PNG, JPG or WebP image up to 5 MB.","Choisissez une image PNG, JPG ou WebP de 5 Mo max."],
+confClear:["هل تريد مسح السيرة ومسودة الرسالة وإجابة التدريب؟","Clear your CV, cover-letter draft and practice answer?","Effacer le CV, la lettre et la réponse d’entraînement ?"],
+confSample:["سيتم استبدال البيانات الحالية بمثال جاهز. هل تريد المتابعة؟","This will replace what you typed with a sample. Continue?","Ceci remplacera vos données par un exemple. Continuer ?"],
+sampleOk:["تم تحميل مثال جاهز.","Sample loaded.","Exemple chargé."],
+expOk:["تم تصدير نسخة من بياناتك.","Backup exported.","Sauvegarde exportée."],impOk:["تم استيراد البيانات.","Backup imported.","Sauvegarde importée."],impBad:["تعذر قراءة ملف النسخة الاحتياطية.","Could not read the backup file.","Impossible de lire la sauvegarde."],
+clTitle:["إنشاء رسالة تغطية","Create a cover letter","Créer une lettre de motivation"],lblStyle:["أسلوب الرسالة","Letter style","Style de lettre"],
+stFormal:["رسمي ومتوازن","Formal & balanced","Formel et équilibré"],stModern:["حديث ومباشر","Modern & concise","Moderne et direct"],stEntry:["حديث التخرج / قليل الخبرة","Entry-level / graduate","Débutant / jeune diplômé"],
+lblClName:["اسمك","Your name","Votre nom"],lblCompany:["اسم الشركة","Company name","Nom de l’entreprise"],lblRole:["المسمى الوظيفي","Job title","Intitulé du poste"],lblPoints:["نقاط القوة (سطر لكل نقطة)","Key strengths (one per line)","Points forts (un par ligne)"],
+btnGen:["إنشاء الرسالة","Generate letter","Générer la lettre"],btnCopy:["نسخ الرسالة","Copy letter","Copier la lettre"],clPrev:["معاينة الرسالة","Letter preview","Aperçu de la lettre"],
+clPh:["ستظهر الرسالة هنا ويمكنك تعديلها قبل النسخ.","Your letter will appear here. You can edit it before copying.","Votre lettre apparaîtra ici. Vous pourrez la modifier."],
+need:["أدخل الاسم والشركة والمسمى الوظيفي أولًا.","Please enter your name, company and job title first.","Saisissez d’abord votre nom, l’entreprise et le poste."],
+copyOk:["تم نسخ الرسالة.","Letter copied.","Lettre copiée."],copyFail:["تعذر النسخ تلقائيًا؛ انسخ النص يدويًا.","Automatic copy failed; copy the text manually.","Copie automatique impossible ; copiez manuellement."],
+intTitle:["أسئلة مقابلات العمل حسب الوظيفة","Interview questions by job","Questions d’entretien par métier"],
+intNote:["الأسئلة للتدريب فقط؛ تختلف المقابلات حسب الشركة والبلد.","Practice questions only; interviews vary by employer and country.","Questions d’entraînement ; les entretiens varient selon l’employeur."],
+lblCat:["الوظيفة أو المجال","Job or field","Métier ou domaine"],btnTips:["إظهار / إخفاء كل النصائح","Toggle all tips","Afficher / masquer les conseils"],
+tmStart:["مؤقت تدريب (90 ثانية)","Practice timer (90s)","Minuteur (90 s)"],tmStop:["إيقاف المؤقت","Stop timer","Arrêter"],
+practice:["تدرّب على إجابتك","Practice your answer","Entraînez votre réponse"],practicePh:["اكتب إجابتك هنا... (لا تُرسل إلى أي خادم)","Write your answer here... (never sent to a server)","Écrivez votre réponse ici... (jamais envoyée)"],words:["كلمة","words","mots"],
+vidTitle:["نماذج مقابلات على يوتيوب","Interview examples on YouTube","Exemples d’entretiens sur YouTube"],
+vidDesc:["افتح بحثًا جاهزًا في يوتيوب، أو الصق رابط فيديو لمعاينته هنا.","Open a ready-made YouTube search, or paste a video link to preview it here.","Ouvrez une recherche YouTube ou collez un lien pour l’aperçu."],
+ytSearch:["بحث في يوتيوب","Search on YouTube","Rechercher sur YouTube"],ytLabel:["معاينة رابط يوتيوب (اختياري)","Preview a YouTube link (optional)","Aperçu d’un lien YouTube (facultatif)"],
+ytPh:["الصق رابط YouTube هنا...","Paste a YouTube URL here...","Collez un lien YouTube ici..."],ytBtn:["معاينة الفيديو","Preview video","Aperçu"],
+ytBad:["أدخل رابط يوتيوب صحيحًا.","Enter a valid YouTube URL.","Saisissez un lien YouTube valide."],ytOk:["تم تحميل المعاينة من يوتيوب.","Preview loaded from YouTube.","Aperçu chargé depuis YouTube."],
+vMed:["الطب والتمريض","Medical & Nursing","Médecine et santé"],vEng:["الهندسة","Engineering","Ingénierie"],vSw:["البرمجة وتقنية المعلومات","Software & IT","Informatique"],vBiz:["المحاسبة وخدمة العملاء","Accounting & Support","Comptabilité et client"],
+guideTitle:["دليل الاستخدام","User guide","Guide d’utilisation"],guideBtn:["ابدأ إنشاء سيرتي","Start my CV","Créer mon CV"],
+privacy:["تُحفظ بيانات السيرة ومسودة الرسالة وإجابة التدريب محليًا في هذا المتصفح ولا تُرسل إلى خادم Career Hub.","Your CV, cover-letter draft and practice answer are stored locally in this browser and are not sent to a Career Hub server.","Votre CV, votre lettre et votre réponse d’entraînement restent dans ce navigateur et ne sont pas envoyés à un serveur Career Hub."],
+btnShare:["مشاركة الموقع","Share site","Partager"],btnInvite:["نسخ دعوة للمشاركة","Copy invite text","Copier l’invitation"],
+sharedOk:["تمت المشاركة.","Shared.","Partagé."],invOk:["تم نسخ الدعوة والرابط.","Invite and link copied.","Invitation et lien copiés."],
+invite:["جرّب Career Hub المجاني للسيرة الذاتية ورسالة التغطية ومقابلات العمل: ","Try Career Hub free for CVs, cover letters and interview practice: ","Essayez Career Hub gratuitement (CV, lettre, entretiens) : "],
+suggest:["عندك اقتراح؟ راسلنا عبر البريد.","Have a suggestion? Email us.","Une suggestion ? Écrivez-nous."],
+lAbout:["عن الموقع","About","À propos"],lContact:["اتصل بنا","Contact","Contact"],lPrivacy:["الخصوصية","Privacy","Confidentialité"],lTerms:["الشروط","Terms","Conditions"],close:["إغلاق","Close","Fermer"]
+};
+const GUIDE=[
+["املأ بياناتك في تبويب السيرة الذاتية وراقب المعاينة المباشرة.","اضغط طباعة / حفظ PDF ثم اختر «حفظ كملف PDF» من نافذة الطباعة.","في رسالة التغطية اكتب اسمك والشركة والوظيفة ثم اضغط إنشاء، وعدّل النص قبل النسخ.","في التدرب للمقابلة اختر مجالك وافتح الأسئلة وتدرّب بالمؤقت.","بياناتك تُحفظ في هذا المتصفح فقط؛ استخدم «تصدير نسخة» للاحتفاظ بنسخة احتياطية."],
+["Fill in your details in the CV tab and watch the live preview.","Press Print / Save PDF, then choose “Save as PDF” in the print dialog.","In Cover Letter, enter your name, company and role, press Generate, and edit before copying.","In Interview Prep, pick your field, open the questions and practise with the timer.","Your data is stored in this browser only; use Export backup to keep a copy."],
+["Remplissez vos informations dans l’onglet CV et suivez l’aperçu.","Cliquez sur Imprimer / PDF puis choisissez « Enregistrer au format PDF ».","Dans Lettre, saisissez nom, entreprise et poste, générez puis modifiez avant de copier.","Dans Entretien, choisissez votre domaine, ouvrez les questions et utilisez le minuteur.","Vos données restent dans ce navigateur ; utilisez Exporter pour une sauvegarde."]
+];
+const INFO={
+about:[["عن Career Hub","About Career Hub","À propos de Career Hub"],[
+["أدوات مجانية لإعداد سيرة ذاتية ورسالة تغطية والتدرب على مقابلات العمل. تعمل داخل متصفحك بدون حساب.","منشئ سيرة بثلاثة تصاميم","أسئلة تدريبية ومكتبة فيديو"],
+["Free tools to prepare a CV, draft a cover letter and practise interviews. They run in your browser with no account.","CV builder with three layouts","Practice questions and a video hub"],
+["Outils gratuits pour préparer un CV, une lettre et vos entretiens. Ils fonctionnent dans votre navigateur sans compte.","Créateur de CV à trois modèles","Questions d’entraînement et vidéothèque"]]],
+contact:[["اتصل بنا","Contact us","Nous contacter"],[
+["للاستفسارات أو الإبلاغ عن مشكلة أو إرسال اقتراح، راسلنا. لا ترسل كلمات مرور أو وثائق حساسة."],
+["For questions, bug reports or suggestions, email us. Please do not send passwords or sensitive documents."],
+["Pour toute question, problème ou suggestion, écrivez-nous. N’envoyez pas de mots de passe ni de documents sensibles."]]],
+privacy:[["سياسة الخصوصية","Privacy policy","Politique de confidentialité"],[
+["نوضح كيف تتعامل هذه النسخة مع المعلومات:","تُحفظ بيانات السيرة ومسودة رسالة التغطية وإجابة التدريب في التخزين المحلي لمتصفحك على جهازك.","لا ينشئ الموقع حسابات ولا يرسل هذه البيانات إلى خادم Career Hub أو صاحب عمل.","الصورة المرفوعة تبقى محليًا ضمن بيانات المتصفح.","عند معاينة فيديو يوتيوب أو فتح بحث فيه، يتصل متصفحك بيوتيوب وتنطبق سياسته.","قد يستخدم الموقع إحصاءات زيارات مجهولة من Cloudflare Web Analytics (عدد الزوار والدول والصفحات) بدون كوكيز ولا تتبع للأفراد، ولا تُرسل إليها بيانات سيرتك.","حذف بيانات المتصفح أو تغيير الجهاز قد يفقدك البيانات؛ استخدم التصدير. تاريخ التحديث: 1 ديسمبر 2026."],
+["How this version handles information:","Your CV, cover-letter draft and practice answer are stored in this browser on this device.","The site creates no accounts and does not send these details to a Career Hub server or employer.","An uploaded photo stays local with your browser data.","When you preview a YouTube video or open a search there, your browser connects to YouTube and its policies apply.","The site may use anonymous visit statistics from Cloudflare Web Analytics (visitors, countries, pages) without cookies or tracking of individuals; your CV data is never sent to it.","Clearing browser data or switching devices may lose your data; use Export. Last updated: 1 December 2026."],
+["Voici comment cette version traite les informations :","Votre CV, votre lettre et votre réponse d’entraînement sont stockés localement dans ce navigateur.","Le site ne crée pas de compte et n’envoie pas ces données à un serveur Career Hub ou à un employeur.","La photo reste stockée localement.","Si vous ouvrez un aperçu ou une recherche YouTube, votre navigateur se connecte à YouTube et sa politique s’applique.","Le site peut utiliser des statistiques de visite anonymes de Cloudflare Web Analytics (visiteurs, pays, pages) sans cookies ni suivi individuel ; les données de votre CV ne lui sont jamais envoyées.","Effacer les données ou changer d’appareil peut les faire perdre ; utilisez l’export. Dernière mise à jour : 1 décembre 2026."]]],
+terms:[["شروط الاستخدام","Terms of use","Conditions d’utilisation"],[
+["باستخدام Career Hub فإنك توافق على:","الأدوات مجانية للمساعدة فقط ولا تضمن وظيفة أو مقابلة.","أنت مسؤول عن دقة بياناتك ومراجعة المستندات قبل إرسالها.","أسئلة المقابلات أمثلة تدريبية وليست أسئلة مؤكدة من جهة توظيف.","قد تتغير الأدوات أو تتوقف مؤقتًا أثناء التطوير."],
+["By using Career Hub you agree that:","The tools are free and for assistance only; they do not guarantee a job or interview.","You are responsible for the accuracy of your data and for reviewing documents before sending.","Interview questions are practice examples, not confirmed employer questions.","Tools may change or be unavailable during development."],
+["En utilisant Career Hub, vous acceptez que :","Les outils sont gratuits et n’offrent aucune garantie d’emploi ou d’entretien.","Vous êtes responsable de l’exactitude de vos données et de la relecture des documents.","Les questions sont des exemples d’entraînement, non confirmés par un employeur.","Les outils peuvent évoluer ou être indisponibles pendant le développement."]]]
+};
+const CAT={general:["أسئلة عامة","General","Questions générales"],software:["البرمجة وتقنية المعلومات","Software & IT","Informatique"],accounting:["المحاسبة والمالية","Accounting & Finance","Comptabilité et finance"],customer:["خدمة العملاء","Customer Service","Service client"],nursing:["التمريض والرعاية الصحية","Nursing & Healthcare","Soins infirmiers"]};
+const Q={
+general:[
+[["حدثنا عن نفسك؟","Tell me about yourself.","Parlez-moi de vous."],["قدّم ملخصًا قصيرًا يربط خلفيتك بالوظيفة.","Give a short summary linking your background to the role.","Présentez brièvement votre parcours en lien avec le poste."]],
+[["لماذا تريد هذه الوظيفة؟","Why do you want this job?","Pourquoi ce poste ?"],["اربط مهاراتك بمسؤوليات الوظيفة وبما عرفته عن الجهة.","Connect your skills to the role and what you learned about the employer.","Reliez vos compétences aux missions et à l’employeur."]],
+[["حدثنا عن موقف عملت فيه تحت الضغط.","Describe a time you worked under pressure.","Parlez d’une situation sous pression."],["استخدم STAR: الموقف، المهمة، الإجراء، النتيجة.","Use STAR: situation, task, action, result.","Utilisez STAR : situation, tâche, action, résultat."]]],
+software:[
+[["كيف تبدأ حل مشكلة برمجية جديدة؟","How do you approach an unfamiliar software problem?","Comment abordez-vous un problème logiciel inconnu ?"],["أعد إنتاجها، قسّمها، راجع السجلات والوثائق ثم اختبر الحل.","Reproduce it, break it down, check logs and docs, then test a fix.","Reproduisez, décomposez, consultez journaux et docs, puis testez."]],
+[["كيف تتعامل مع خلاف في مراجعة الكود؟","How do you handle a code-review disagreement?","Comment gérez-vous un désaccord en revue de code ?"],["ناقش المتطلبات والأدلة وقابلية الصيانة وكن منفتحًا.","Discuss requirements, evidence and maintainability; stay open.","Discutez exigences, preuves et maintenabilité."]]],
+accounting:[
+[["اشرح خطوات إقفال الشهر.","Walk me through your month-end close.","Décrivez votre clôture mensuelle."],["الجدول الزمني، مراجعة القيود، التسويات، المطابقات، التوثيق.","Timeline, journal review, adjustments, reconciliations, documentation.","Calendrier, écritures, ajustements, rapprochements, documentation."]],
+[["كيف تكتشف خطأ في سجل مالي؟","How do you find an error in financial records?","Comment trouvez-vous une erreur comptable ?"],["تتبع المستندات، طابق الأرصدة، حدد الفرق وصحّحه وفق الإجراءات.","Trace documents, reconcile balances, locate the gap, correct per procedure.","Retracez les pièces, rapprochez les soldes, corrigez selon la procédure."]]],
+customer:[
+[["كيف تتعامل مع عميل غاضب؟","How would you handle an angry customer?","Comment gérez-vous un client mécontent ?"],["استمع، أظهر تفهمك، تحقق من الوقائع، اعرض حلًا وتابع.","Listen, acknowledge, verify facts, offer a solution, follow up.","Écoutez, reconnaissez, vérifiez, proposez une solution, suivez."]],
+[["ماذا تفعل إذا لم تعرف الإجابة؟","What if you don’t know the answer?","Que faites-vous si vous ne savez pas ?"],["لا تخمّن؛ تحقق من المصدر الصحيح ثم ارجع للعميل.","Don’t guess; check the right source and follow up.","Ne devinez pas ; vérifiez puis revenez vers le client."]]],
+nursing:[
+[["ماذا تفعل إذا تدهورت حالة مريض فجأة؟","What if a patient suddenly deteriorates?","Que faites-vous si l’état d’un patient se dégrade ?"],["اتبع البروتوكول، قيّم العلامات، اطلب المساعدة، صعّد ووثّق.","Follow protocol, assess, call help, escalate, document.","Suivez le protocole, évaluez, alertez, documentez."]],
+[["كيف تحافظ على سلامة المريض؟","How do you protect patient safety?","Comment assurez-vous la sécurité du patient ?"],["تحقق من الهوية والأوامر، مكافحة العدوى، تواصل وتوثيق.","Verify identity and orders, prevent infection, communicate, document.","Vérifiez identité et prescriptions, hygiène, communication, dossier."]]]
+};
+const VID=[["vMed",["أسئلة مقابلة عمل طب تمريض نصائح","medical nursing interview examples tips","exemple entretien infirmier médical conseils"]],["vEng",["أسئلة مقابلة عمل مهندس نصائح","engineering job interview questions tips","exemple entretien ingénieur conseils"]],["vSw",["أسئلة مقابلة عمل مبرمج نصائح","software engineer interview examples tips","exemple entretien développeur conseils"]],["vBiz",["أسئلة مقابلة محاسب خدمة عملاء","accounting customer service interview tips","exemple entretien comptable relation client"]]];
+const CLT=[
+{formal:"السادة/ فريق التوظيف في {c}،\n\nأتقدم بطلب الترشح لوظيفة {r}. من أبرز نقاط قوتي:\n{b}\n\nيسعدني مناقشة كيف أساهم في فريقكم.\n\nمع خالص التحية،\n{n}",modern:"مرحبًا بفريق التوظيف في {c}،\n\nيسعدني التقدم لوظيفة {r}. أضيف قيمة من خلال:\n{b}\n\nأرحب بفرصة الحديث معكم.\n\nتحياتي،\n{n}",entry:"السادة/ فريق التوظيف في {c}،\n\nأتقدم لوظيفة {r} بروح تعلم سريعة والتزام عالٍ. من نقاط قوتي:\n{b}\n\nأتطلع لفرصة إثبات جديتي معكم.\n\nمع خالص التحية،\n{n}",d:"• أضف نقاط قوتك وخبراتك هنا."},
+{formal:"Dear Hiring Team at {c},\n\nI am writing to apply for the {r} position. Some of my key strengths:\n{b}\n\nI would welcome the chance to discuss how I can contribute.\n\nSincerely,\n{n}",modern:"Hi {c} Hiring Team,\n\nI'm excited to apply for the {r} role. What I bring:\n{b}\n\nI'd love to discuss how I can help.\n\nBest regards,\n{n}",entry:"Dear Hiring Team at {c},\n\nI am eager to apply for the {r} position with strong foundations and a fast-learning mindset. Key strengths:\n{b}\n\nThank you for considering my application.\n\nSincerely,\n{n}",d:"• Add your strengths and experience here."},
+{formal:"Madame, Monsieur,\n\nJe souhaite poser ma candidature au poste de {r} chez {c}. Mes points forts :\n{b}\n\nJe serais ravi(e) d’échanger avec vous.\n\nCordialement,\n{n}",modern:"Bonjour l’équipe de {c},\n\nJe candidate au poste de {r}. Voici ce que j’apporte :\n{b}\n\nAu plaisir d’échanger.\n\nCordialement,\n{n}",entry:"Madame, Monsieur,\n\nJe souhaite postuler au poste de {r} chez {c} avec motivation et envie d’apprendre. Mes points forts :\n{b}\n\nJe reste disponible pour un entretien.\n\nCordialement,\n{n}",d:"• Ajoutez ici vos points forts."}
+];
+const SAMPLES={
+dev:{name:"Tariq Al-Mansoor",title:"Frontend Developer",email:"tariq.example@mail.com",phone:"+229 00 00 00 00",city:"Cotonou, Benin",website:"https://example.com",linkedin:"",summary:"Frontend developer focused on fast, accessible interfaces.",exp:"Frontend Developer — Digital Solutions (2024 - Present)\n• Built responsive interfaces and improved load speed.",edu:"B.Sc. Computer Science — 2023",skills:"HTML, CSS, JavaScript, React, Git",languages:"Arabic, English, French",certifications:"Web Development Fundamentals",projects:"Interactive task dashboard"},
+acc:{name:"Sara Al-Abdullah",title:"Financial Accountant",email:"sara.example@mail.com",phone:"+229 00 00 00 01",city:"Porto-Novo, Benin",website:"",linkedin:"",summary:"Detail-oriented accountant experienced in reconciliations and monthly close.",exp:"Accountant — Trade Enterprise (2023 - Present)\n• Reconciled accounts and prepared expense summaries.",edu:"B.Sc. Accounting — 2022",skills:"Financial Accounting, Reconciliations, Excel, Reporting",languages:"Arabic, English",certifications:"Bookkeeping Course",projects:"Streamlined monthly invoice tracking"},
+cs:{name:"Youssef Al-Kindi",title:"Customer Support Specialist",email:"youssef.example@mail.com",phone:"+229 00 00 00 02",city:"Adjohoun, Benin",website:"",linkedin:"",summary:"Calm, empathetic support specialist focused on clear communication.",exp:"Support Representative — Support Hub (2024 - Present)\n• Resolved customer inquiries and documented recurring issues.",edu:"Diploma in Business Administration — 2023",skills:"Customer Service, Communication, Problem Solving",languages:"Arabic, French, English",certifications:"Effective Communication Workshop",projects:"Improved replies to common requests"}
+};
+
+const $=id=>document.getElementById(id);
+const ids=["name","title","email","phone","city","website","linkedin","summary","exp","edu","skills","languages","certifications","projects"];
+const TABMAP={"cv-tool":"cv","cl-tool":"cover-letter","int-tool":"interview","pdf-tool":"text-to-pdf","guide-tool":"guide"};
+let lang="en",photo="",timerId=null,remain=90,lastFocus=null,curTab="cv-tool";
+const tr=k=>T[k][LI[lang]];
+const okPhoto=s=>typeof s==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(s);
+function pickLang(){
+ try{const s=localStorage.getItem("ch-lang");if(s&&s in LI)return s}catch(e){}
+ return "en";
+}
+function el(tag,text,cls,parent){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;if(parent)parent.appendChild(e);return e}
+
+function applyLang(l){
+ lang=l in LI?l:"en";
+ const d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(T[k])e.textContent=tr(k)});
+ document.querySelectorAll("[data-ph]").forEach(e=>{e.placeholder=tr(e.dataset.ph)});
+ $("lang").value=lang;
+ buildGuide();buildCats();buildQs();buildVideos();renderCV();readiness();wordCount();timerLabel();pdfRender();setTitle();
+ try{localStorage.setItem("ch-lang",lang)}catch(e){}
+}
+function pdfRender(){
+ const o=$("pdfout");o.replaceChildren();
+ const t=$("pdftext").value,ti=$("pdftitle").value.trim();
+ o.style.fontSize=$("pdfsize").value+"px";
+ if(!t.trim()&&!ti){el("div",tr("pdfEmpty"),"empty",o);return}
+ if(ti)el("h1",ti,"pdfh",o);
+ el("div",t,"pdft",o);
+}
+["pdftext","pdftitle"].forEach(i=>$(i).addEventListener("input",pdfRender));
+$("pdfsize").addEventListener("change",pdfRender);
+$("pdfprint").addEventListener("click",()=>{
+ if(!$("pdftext").value.trim()){$("pdfs").textContent=tr("pdfNeed");$("pdftext").focus();return}
+ $("pdfs").textContent="";pdfRender();window.print();
+});
+$("pdfclear").addEventListener("click",()=>{$("pdftext").value="";$("pdftitle").value="";$("pdfs").textContent="";pdfRender()});
+function setTitle(){
+ const tab=document.querySelector('.tb[data-tab="'+curTab+'"]');
+ document.title=(tab?tab.textContent+" | ":"")+"Career Hub";
+ const m=document.querySelector('meta[name="description"]');
+ if(m)m.content=tr("heroText");
+}
+function switchTab(id,fromHash){
+ curTab=id;
+ document.querySelectorAll(".tool").forEach(e=>e.classList.toggle("on",e.id===id));
+ document.querySelectorAll(".tb").forEach(e=>e.classList.toggle("on",e.dataset.tab===id));
+ if(!fromHash){try{history.replaceState(null,"","#"+TABMAP[id])}catch(e){}}
+ setTitle();
+}
+function tabFromHash(){
+ const h=location.hash.replace("#","");
+ const id=Object.keys(TABMAP).find(k=>TABMAP[k]===h);
+ if(id)switchTab(id,true);
+}
+document.querySelectorAll(".tb").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+window.addEventListener("hashchange",tabFromHash);
+$("lang").addEventListener("change",e=>applyLang(e.target.value));
+$("gstart").addEventListener("click",()=>switchTab("cv-tool"));
+$("theme").addEventListener("click",()=>{
+ const n=document.documentElement.dataset.theme==="dark"?"light":"dark";
+ document.documentElement.dataset.theme=n;$("theme").textContent=n==="dark"?"☀️":"🌙";
+ try{localStorage.setItem("ch-theme",n)}catch(e){}
+});
+function buildGuide(){const ol=$("gl");ol.replaceChildren();GUIDE[LI[lang]].forEach(t=>el("li",t,null,ol))}
+
+/* CV */
+function renderCV(){
+ const p=$("cv");p.replaceChildren();
+ p.className=$("tpl").value||"classic";p.style.setProperty("--ac",$("color").value);
+ const any=ids.some(i=>$(i).value.trim())||photo;
+ if(!any){el("div",tr("empty"),"empty",p);return}
+ const top=el("div",null,"cvt",p);
+ if(photo){const im=document.createElement("img");im.src=photo;im.alt="";im.className="cvp";top.appendChild(im)}
+ const nb=el("div",null,null,top);
+ el("div",$("name").value.trim()||tr("phName"),"cvn",nb);
+ el("div",$("title").value.trim(),"cvj",nb);
+ const c=[$("email").value,$("phone").value,$("city").value,$("website").value,$("linkedin").value].map(s=>s.trim()).filter(Boolean);
+ if(c.length)el("div",c.join("  •  "),"cvc",p);
+ [["sSum","summary"],["sExp","exp"],["sEdu","edu"],["sProj","projects"],["sCert","certifications"],["sLang","languages"]].forEach(([k,i])=>{
+  const v=$(i).value.trim();if(!v)return;
+  const s=el("section",null,"cvs",p);el("h3",tr(k),null,s);el("p",v,null,s);
+ });
+ const sk=$("skills").value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+ if(sk.length){const s=el("section",null,"cvs",p);el("h3",tr("sSk"),null,s);const l=el("div",null,"sk",s);sk.forEach(x=>el("span",x,null,l))}
+}
+function readiness(){
+ const w=["name","title","email","summary","exp","edu","skills"];
+ const pct=Math.round(w.filter(i=>$(i).value.trim()).length/w.length*100);
+ $("rl").textContent=tr("rdy")+" "+pct+"%";$("rf").style.width=pct+"%";
+ $("rt").textContent=pct<35?tr("tip0"):pct<80?tr("tip1"):tr("tip2");
+}
+function collect(){const d={};ids.forEach(i=>d[i]=$(i).value);d.photo=photo;d.color=$("color").value;d.template=$("tpl").value;return d}
+function safeLocalSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function validTextObject(d){if(!d||typeof d!=="object"||Array.isArray(d))return false;return ids.every(k=>d[k]===undefined||typeof d[k]==="string")&&(d.photo===undefined||typeof d.photo==="string")}
+function cleanCVData(d){const out={};ids.forEach(k=>{out[k]=typeof d[k]==="string"?d[k].slice(0,MAX_FIELD_LENGTH):""});out.photo=okPhoto(d.photo)&&d.photo.length<1500000?d.photo:"";out.color=/^#[0-9a-f]{6}$/i.test(d.color||"")?d.color:"#1d4ed8";out.template=["classic","modern","compact"].includes(d.template)?d.template:"classic";return out}
+function backupPayload(){return {app:"Career Hub",version:APP_VERSION,exportedAt:new Date().toISOString(),data:collect(),drafts:{coverLetter:Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])),interviewAnswer:$("ans").value}}}
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem("ch-cv",JSON.stringify(collect()));$("sv").textContent=tr("saved")}catch(e){$("sv").textContent=tr("saveErr")}},250)}
+function update(){renderCV();readiness();save()}
+function fill(d){
+ const clean=cleanCVData(d||{});
+ ids.forEach(i=>{$(i).value=clean[i]});
+ photo=clean.photo;
+ $("color").value=clean.color;
+ $("tpl").value=clean.template;
+}
+ids.forEach(i=>$(i).addEventListener("input",update));
+$("color").addEventListener("input",update);$("tpl").addEventListener("change",update);
+document.querySelectorAll("[data-sample]").forEach(b=>b.addEventListener("click",()=>{
+ if((ids.some(i=>$(i).value.trim())||photo)&&!confirm(tr("confSample")))return;
+ fill(SAMPLES[b.dataset.sample]);update();$("sv").textContent=tr("sampleOk");
+}));
+$("export").addEventListener("click",()=>{
+ const u=URL.createObjectURL(new Blob([JSON.stringify(backupPayload(),null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=u;a.download="career-hub-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+ $("sv").textContent=tr("expOk");
+});
+$("import").addEventListener("click",()=>$("impfile").click());
+$("impfile").addEventListener("change",e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(f.size>MAX_BACKUP_BYTES){$("sv").textContent=tr("importTooLarge");e.target.value="";return}
+ const r=new FileReader();
+ r.onload=()=>{try{
+  const raw=JSON.parse(String(r.result));
+  const packaged=raw&&raw.app==="Career Hub"&&raw.data;
+  const d=packaged?raw.data:raw; // supports older CV-only backups
+  if(!validTextObject(d))throw new Error("invalid");
+  fill(d);
+  if(packaged&&raw.drafts&&typeof raw.drafts==="object"){
+   const cl=raw.drafts.coverLetter;
+   if(cl&&typeof cl==="object")["cln","clc","clr","clpts","clstyle","clp"].forEach(k=>{if(typeof cl[k]==="string"&&(k!=="clstyle"||CL_STYLES.includes(cl[k])))$(k).value=cl[k].slice(0,MAX_FIELD_LENGTH)});
+   if(typeof raw.drafts.interviewAnswer==="string")$("ans").value=raw.drafts.interviewAnswer.slice(0,MAX_FIELD_LENGTH);
+   safeLocalSet("ch-cover",Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])));
+   try{localStorage.setItem("ch-interview-answer",$("ans").value)}catch(e){}
+  }
+  update();wordCount();$("sv").textContent=tr("impOk");
+ }catch(x){$("sv").textContent=tr("importInvalid")}e.target.value=""};
+ r.onerror=()=>{$("sv").textContent=tr("impBad");e.target.value=""};
+ r.readAsText(f);
+});
+async function optimizePhoto(file){
+ const bitmap=await createImageBitmap(file);
+ const scale=Math.min(1,700/Math.max(bitmap.width,bitmap.height));
+ const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close&&bitmap.close();
+ return canvas.toDataURL("image/jpeg",0.78);
+}
+$("photo").addEventListener("change",async e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){alert(tr("photoBad"));e.target.value="";return}
+ try{photo=await optimizePhoto(f);update();$("sv").textContent=tr("photoCompressed")}
+ catch(err){const r=new FileReader();r.onload=()=>{const v=String(r.result||"");if(okPhoto(v)){photo=v;update()}else alert(tr("photoBad"))};r.onerror=()=>alert(tr("photoBad"));r.readAsDataURL(f)}
+});
+$("print").addEventListener("click",()=>window.print());
+$("copycv").addEventListener("click",async()=>{
+ const lines=[];const add=(label,id)=>{const v=$(id).value.trim();if(v)lines.push(label+"\n"+v)};
+ lines.push($("name").value.trim()||tr("phName"));if($("title").value.trim())lines.push($("title").value.trim());
+ ["email","phone","city","website","linkedin"].forEach(id=>{if($(id).value.trim())lines.push($(id).value.trim())});
+ [["sSum","summary"],["sExp","exp"],["sEdu","edu"],["sSk","skills"],["sLang","languages"],["sCert","certifications"],["sProj","projects"]].forEach(([k,id])=>add(tr(k),id));
+ try{await copyText(lines.join("\n\n"));$("sv").textContent=tr("cvCopied")}catch(e){$("sv").textContent=tr("copyFail")}
+});
+$("clear").addEventListener("click",()=>{
+ if(!confirm(tr("confClear")))return;
+ fill({});$("photo").value="";
+ ["cln","clc","clr","clpts","clp","ans"].forEach(k=>{$(k).value=""});$("clstyle").value="formal";wordCount();
+ try{localStorage.removeItem("ch-cv");localStorage.removeItem("ch-cover");localStorage.removeItem("ch-interview-answer")}catch(e){}
+ renderCV();readiness();$("sv").textContent=tr("cleared");
+});
+
+/* Cover letter */
+function generate(silent){
+ const n=$("cln").value.trim(),c=$("clc").value.trim(),r=$("clr").value.trim();
+ if(!n||!c||!r){$("cls").textContent=tr("need");return false}
+ const t=CLT[LI[lang]],pts=$("clpts").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ const b=pts.length?pts.map(x=>"• "+x).join("\n"):t.d;
+ $("clp").value=(t[$("clstyle").value]||t.formal).split("{c}").join(c).split("{r}").join(r).split("{n}").join(n).split("{b}").join(b);
+ $("cls").textContent="";return true;
+}
+$("gen").addEventListener("click",()=>generate());
+["cln","clc","clr","clpts","clstyle","clp"].forEach(id=>$(id).addEventListener("input",()=>safeLocalSet("ch-cover",Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])))));
+["clstyle"].forEach(id=>$(id).addEventListener("change",()=>safeLocalSet("ch-cover",Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])))));
+async function copyText(text){
+ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+ const h=document.createElement("textarea");h.value=text;h.style.cssText="position:fixed;opacity:0";document.body.appendChild(h);h.select();
+ const ok=document.execCommand("copy");h.remove();if(!ok)throw new Error("copy");
+}
+$("copy").addEventListener("click",async()=>{
+ if(!$("clp").value.trim()&&!generate())return;
+ try{await copyText($("clp").value);$("cls").textContent=tr("copyOk")}catch(e){$("cls").textContent=tr("copyFail")}
+});
+
+/* Interview */
+function buildCats(){
+ const s=$("cat"),prev=s.value||"general";s.replaceChildren();
+ Object.keys(CAT).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=CAT[k][LI[lang]];s.appendChild(o)});
+ s.value=CAT[prev]?prev:"general";
+}
+function buildQs(){
+ const root=$("qs");root.replaceChildren();const k=$("cat").value||"general";
+ const list=k==="general"?Q.general:[...Q.general.slice(0,1),...(Q[k]||[])];
+ list.forEach(([q,a])=>{
+  const it=el("div",null,"q",root),b=el("button",q[LI[lang]],null,it),body=el("div",a[LI[lang]],"an",it);
+  b.type="button";b.setAttribute("aria-expanded","false");
+  b.addEventListener("click",()=>b.setAttribute("aria-expanded",String(body.classList.toggle("on"))));
+ });
+}
+$("cat").addEventListener("change",buildQs);
+$("tips").addEventListener("click",()=>{
+ const bodies=[...document.querySelectorAll("#qs .an")],open=bodies.some(b=>!b.classList.contains("on"));
+ bodies.forEach(b=>{b.classList.toggle("on",open);b.previousSibling.setAttribute("aria-expanded",String(open))});
+});
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function timerLabel(){$("timer").textContent=timerId?tr("tmStop"):tr("tmStart")}
+$("timer").addEventListener("click",()=>{
+ if(timerId){clearInterval(timerId);timerId=null;remain=90;$("td").textContent=fmt(remain);timerLabel();return}
+ timerId=setInterval(()=>{remain--;$("td").textContent=fmt(Math.max(0,remain));if(remain<=0){clearInterval(timerId);timerId=null;remain=90;timerLabel()}},1000);
+ timerLabel();
+});
+function wordCount(){$("wc").textContent=$("ans").value.trim().split(/\s+/).filter(Boolean).length+" "+tr("words")}
+$("ans").addEventListener("input",()=>{wordCount();try{localStorage.setItem("ch-interview-answer",$("ans").value)}catch(e){}});
+function buildVideos(){
+ const g=$("vg");g.replaceChildren();
+ VID.forEach(([k,qs])=>{
+  const c=el("div",null,"vc",g);el("strong",tr(k),null,c);
+  const a=el("a",tr("ytSearch"),"vl",c);a.target="_blank";a.rel="noopener noreferrer";
+  a.href="https://www.youtube.com/results?search_query="+encodeURIComponent(qs[LI[lang]]);
+ });
+}
+function ytId(raw){
+ try{
+  const u=new URL(raw.trim());
+  if(u.hostname==="youtu.be")return u.pathname.split("/")[1]||null;
+  if(u.hostname==="youtube.com"||u.hostname.endsWith(".youtube.com")){
+   if(u.searchParams.get("v"))return u.searchParams.get("v");
+   const p=u.pathname.split("/").filter(Boolean),i=p.findIndex(x=>["embed","shorts","live"].includes(x));
+   if(i!==-1&&p[i+1])return p[i+1];
+  }
+ }catch(e){}
+ return null;
+}
+$("ytbtn").addEventListener("click",()=>{
+ const id=ytId($("yturl").value);
+ if(!id||!/^[\w-]{6,20}$/.test(id)){$("yts").textContent=tr("ytBad");$("ytw").style.display="none";$("yti").src="";return}
+ $("yti").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id);
+ $("ytw").style.display="block";$("yts").textContent=tr("ytOk");
+});
+
+/* Share */
+async function doShare(){
+ const url=location.href.split("#")[0],msg=tr("invite")+url;
+ if(navigator.share){
+  try{await navigator.share({title:document.title,text:tr("invite").trim(),url});$("shs").textContent=tr("sharedOk");return}
+  catch(e){if(e&&e.name==="AbortError")return}
+ }
+ try{await copyText(msg);$("shs").textContent=tr("invOk")}catch(e){$("shs").textContent=tr("copyFail")}
+}
+$("share").addEventListener("click",doShare);
+$("invite").addEventListener("click",async()=>{
+ try{await copyText(tr("invite")+location.href.split("#")[0]);$("shs").textContent=tr("invOk")}catch(e){$("shs").textContent=tr("copyFail")}
+});
+
+/* Info modal */
+function showInfo(page,trigger){
+ lastFocus=trigger||document.activeElement;
+ const [titles,bodies]=INFO[page],items=bodies[LI[lang]],root=$("mbody");root.replaceChildren();
+ $("mt").textContent=titles[LI[lang]];
+ el("p",items[0],null,root);
+ if(page==="contact"){const a=el("a",CONTACT_EMAIL,null,root);a.href="mailto:"+CONTACT_EMAIL}
+ if(items.length>1){const ul=el("ul",null,null,root);items.slice(1).forEach(x=>el("li",x,null,ul))}
+ $("mb").classList.add("on");$("mc").focus();
+}
+function closeInfo(){$("mb").classList.remove("on");if(lastFocus&&lastFocus.focus){lastFocus.focus();lastFocus=null}}
+document.querySelectorAll("[data-info]").forEach(b=>b.addEventListener("click",()=>showInfo(b.dataset.info,b)));
+$("mc").addEventListener("click",closeInfo);
+$("mb").addEventListener("click",e=>{if(e.target===$("mb"))closeInfo()});
+document.addEventListener("keydown",e=>{
+ if(!$("mb").classList.contains("on"))return;
+ if(e.key==="Escape"){closeInfo();return}
+ if(e.key==="Tab"){
+  const f=[...$("mb").querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled);
+  if(!f.length)return;const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
+
+/* Init */
+$("yr").textContent=new Date().getFullYear();
+try{
+ const th=localStorage.getItem("ch-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+ document.documentElement.dataset.theme=th;$("theme").textContent=th==="dark"?"☀️":"🌙";
+ const s=JSON.parse(localStorage.getItem("ch-cv")||"null");if(s&&typeof s==="object")fill(s);
+ const cl=JSON.parse(localStorage.getItem("ch-cover")||"null");if(cl&&typeof cl==="object")["cln","clc","clr","clpts","clstyle","clp"].forEach(k=>{if(typeof cl[k]==="string"&&(k!=="clstyle"||CL_STYLES.includes(cl[k])))$(k).value=cl[k]});
+ const ia=localStorage.getItem("ch-interview-answer");if(typeof ia==="string")$("ans").value=ia;
+}catch(e){}
+applyLang(pickLang());
+tabFromHash();
+</script>
+</body>
+</html>
