@@ -45,6 +45,7 @@ input[type=color]{height:43px;padding:4px}
 .bs{background:var(--s2);color:var(--t);border:1px solid var(--b)}
 .bd{background:#fee2e2;color:#991b1b}
 .chip{border:1px solid var(--b);background:var(--s2);color:var(--t);border-radius:20px;padding:6px 12px;font-size:.8rem;font-weight:700}
+.chip:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .rd{margin:10px 0;padding:11px 13px;border:1px solid var(--b);border-radius:11px;background:var(--bg)}
 .rdt{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;font-weight:700;margin-bottom:6px}
@@ -149,6 +150,7 @@ main{display:block!important;width:100%!important;max-width:none!important;margi
 <select id="tpl"><option value="classic" data-i="tClassic"></option><option value="modern" data-i="tModern"></option><option value="compact" data-i="tCompact"></option></select>
 <label for="photo" data-i="lblPhoto"></label><input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
 <p class="hint" data-i="photoHint"></p>
+<button class="chip" id="removePhoto" type="button" data-i="removePhoto" disabled></button>
 <div class="fg">
 <div><label for="name" data-i="lblName"></label><input id="name" autocomplete="name" maxlength="100"></div>
 <div><label for="title" data-i="lblTitle"></label><input id="title" maxlength="120"></div>
@@ -243,13 +245,13 @@ main{display:block!important;width:100%!important;max-width:none!important;margi
 <button type="button" data-info="privacy" data-i="lPrivacy"></button>
 <button type="button" data-info="terms" data-i="lTerms"></button>
 </nav>
-<p>© <span id="yr"></span> Career Hub <span class="hint">· v2.1</span></p>
+<p>© <span id="yr"></span> Career Hub <span class="hint">· v2.2</span></p>
 </footer>
 
 <script>
 "use strict";
 const CONTACT_EMAIL="project2003g@gmail.com"; /* غيّره إلى بريد دعم مخصص قبل النشر العام */
-const APP_VERSION="2.1.0";
+const APP_VERSION="2.2.0";
 const MAX_BACKUP_BYTES=3*1024*1024;
 const MAX_FIELD_LENGTH=12000;
 const LI={ar:0,en:1,fr:2};
@@ -423,6 +425,7 @@ function buildGuide(){const ol=$("gl");ol.replaceChildren();GUIDE[LI[lang]].forE
 
 /* CV */
 function renderCV(){
+ $("removePhoto").disabled=!photo;
  const p=$("cv");p.replaceChildren();
  p.className=$("tpl").value||"classic";p.style.setProperty("--ac",$("color").value);
  const any=ids.some(i=>$(i).value.trim())||photo;
@@ -432,8 +435,16 @@ function renderCV(){
  const nb=el("div",null,null,top);
  el("div",$("name").value.trim()||tr("phName"),"cvn",nb);
  el("div",$("title").value.trim(),"cvj",nb);
- const c=[$("email").value,$("phone").value,$("city").value,$("website").value,$("linkedin").value].map(s=>s.trim()).filter(Boolean);
- if(c.length)el("div",c.join("  •  "),"cvc",p);
+ const c=el("div",null,"cvc",p);
+ [["email","email"],["phone","phone"],["city","city"],["website","website"],["linkedin","linkedin"]].forEach(([id])=>{
+  const value=$(id).value.trim();if(!value)return;
+  if(c.childNodes.length)el("span","  •  ",null,c);
+  if(["website","linkedin"].includes(id)&&/^https?:\/\//i.test(value)){
+   try{const u=new URL(value);if(["http:","https:"].includes(u.protocol)&&u.hostname){const a=el("a",value,null,c);a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";return}}catch(e){}
+  }
+  el("span",value,null,c);
+ });
+ if(!c.childNodes.length)c.remove();
  [["sSum","summary"],["sExp","exp"],["sEdu","edu"],["sProj","projects"],["sCert","certifications"],["sLang","languages"]].forEach(([k,i])=>{
   const v=$(i).value.trim();if(!v)return;
   const s=el("section",null,"cvs",p);el("h3",tr(k),null,s);el("p",v,null,s);
@@ -500,7 +511,7 @@ $("impfile").addEventListener("change",e=>{
   const raw=JSON.parse(String(r.result));
   const packaged=raw&&raw.app==="Career Hub"&&raw.data;
   const d=packaged?raw.data:raw; // supports older CV-only backups
-  if(!validTextObject(d))throw new Error("invalid");
+  if(!validTextObject(d)||(packaged&&!validDrafts(raw.drafts)))throw new Error("invalid");
   fill(d);
   if(packaged&&raw.drafts&&typeof raw.drafts==="object"){
    const cl=raw.drafts.coverLetter;
@@ -543,7 +554,7 @@ $("copycv").addEventListener("click",async()=>{
  const lines=[];const add=(label,id)=>{const v=$(id).value.trim();if(v)lines.push(label+"\n"+v)};
  lines.push($("name").value.trim()||tr("phName"));if($("title").value.trim())lines.push($("title").value.trim());
  ["email","phone","city","website","linkedin"].forEach(id=>{if($(id).value.trim())lines.push($(id).value.trim())});
- [["sSum","summary"],["sExp","exp"],["sEdu","edu"],["sSk","skills"],["sLang","languages"],["sCert","certifications"],["sProj","projects"]].forEach(([k,id])=>add(tr(k),id));
+ [["sSum","summary"],["sExp","exp"],["sEdu","edu"],["sProj","projects"],["sCert","certifications"],["sLang","languages"],["sSk","skills"]].forEach(([k,id])=>add(tr(k),id));
  try{await copyText(lines.join("\n\n"));$("sv").textContent=tr("cvCopied")}catch(e){$("sv").textContent=tr("copyFail")}
 });
 $("clear").addEventListener("click",()=>{
@@ -560,6 +571,7 @@ function generate(silent){
  const t=CLT[LI[lang]],pts=$("clpts").value.split("\n").map(s=>s.trim()).filter(Boolean);
  const b=pts.length?pts.map(x=>"• "+x).join("\n"):t.d;
  $("clp").value=t[$("clstyle").value].split("{c}").join(c).split("{r}").join(r).split("{n}").join(n).split("{b}").join(b);
+ safeLocalSet("ch-cover",Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])));
  $("cls").textContent="";return true;
 }
 $("gen").addEventListener("click",()=>generate());
