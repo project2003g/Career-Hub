@@ -8,11 +8,6 @@
 <title>Career Hub | Free CV, Cover Letter & Interview Tools</title>
 <meta name="description" content="Build a CV, draft a cover letter and practise job interviews with free career tools.">
 <meta name="application-name" content="Career Hub">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Career Hub | Free CV, Cover Letter & Interview Tools">
-<meta property="og:description" content="Build a CV, draft a cover letter and practise job interviews with free career tools.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>
 :root{--p:#1d4ed8;--pd:#1e40af;--bg:#f3f6fc;--s:#fff;--s2:#eef2ff;--t:#172033;--m:#64748b;--b:#dce3ef;--ok:#15803d;--sh:0 12px 35px rgba(15,23,42,.07)}
@@ -68,8 +63,6 @@ input[type=color]{height:43px;padding:4px}
 .sk{display:flex;flex-wrap:wrap;gap:7px}
 .sk span{background:#eaf1ff;color:#1746a2;border-radius:20px;padding:4px 10px;font-size:.82rem}
 .empty{color:#94a3b8;text-align:center;padding:90px 10px}
-#pdfout{background:#fff;color:#111;border:1px solid #dbe2ed;border-radius:12px;min-height:420px;padding:28px;overflow-wrap:anywhere;line-height:1.6;font-family:Arial,sans-serif}
-.pdfh{margin:0 0 14px;font-size:1.6rem;line-height:1.25}.pdft{white-space:pre-wrap}
 #cv.modern .cvt{background:#f1f5ff;padding:18px;border:0;border-inline-start:5px solid var(--ac);border-radius:8px}
 #cv.compact{padding:24px;font-size:.92rem}#cv.compact .cvs{margin-top:11px}
 #cv.classic .cvt{border-bottom-style:double}
@@ -84,8 +77,6 @@ input[type=color]{height:43px;padding:4px}
 .yt iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 .tm{font-size:.82rem;font-weight:700;color:var(--p);padding:5px 10px;border-radius:8px;background:var(--s2)}
 .st{font-size:.82rem;color:var(--ok);min-height:1.3em;margin-top:6px}
-[hidden]{display:none!important}
-#removePhoto{margin-top:6px}
 footer{text-align:center;color:var(--m);font-size:.82rem;padding:22px 15px;border-top:1px solid var(--b)}
 .links button{border:0;background:none;color:var(--p);font-weight:700;text-decoration:underline;padding:4px}
 .mb{position:fixed;inset:0;background:rgba(2,8,23,.62);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
@@ -96,22 +87,31 @@ footer{text-align:center;color:var(--m);font-size:.82rem;padding:22px 15px;borde
 @media(max-width:820px){.tool.on{grid-template-columns:1fr}.pv{position:static}}
 @media(max-width:480px){.fg{grid-template-columns:1fr}#cv{padding:20px;min-height:500px}.panel{padding:15px}}
 @media print{
-@page{size:A4;margin:14mm}
-body{background:#fff!important}
+@page{size:A4 portrait;margin:12mm}
+html,body{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#172033!important}
+body{font-size:11pt!important;line-height:1.45!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header,.hero,.tabs,.editor,.ph,footer,.mb,noscript{display:none!important}
-main{max-width:none;padding:0}
-.tool{display:none!important}.tool.on{display:block!important}
-.pv{position:static}.panel{border:0;box-shadow:none;padding:0}
-#cv{border:0;border-radius:0;min-height:0;padding:0}
-#pdfout{border:0;border-radius:0;min-height:0;padding:0}
-#cv.modern .cvt{background:#f1f5ff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body.print-cover header,body.print-cover .hero,body.print-cover .tabs,body.print-cover footer{display:none!important}
-body.print-cover main{padding:0;max-width:none}
-body.print-cover #cl-tool{display:block!important}
-body.print-cover #cl-tool .editor{display:none!important}
-body.print-cover #cl-tool>.panel{border:0;box-shadow:none;padding:0}
-body.print-cover #cl-tool h2,body.print-cover #cl-tool .row button{display:none!important}
-body.print-cover #clp{display:block;width:100%;min-height:0;height:auto;resize:none;overflow:visible;border:0;border-radius:0;background:#fff!important;color:#111!important;padding:0;font:12pt/1.7 Arial,sans-serif;white-space:pre-wrap}
+main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.tool{display:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.tool.on{display:block!important;width:100%!important;max-width:none!important}
+.pv{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.panel{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+#cv{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:#fff!important;color:#172033!important;font-family:Arial,sans-serif!important;font-size:10.5pt!important;line-height:1.48!important;overflow-wrap:anywhere!important}
+#cv .cvt{display:flex!important;align-items:flex-start!important;gap:12pt!important;padding:0 0 10pt!important;margin:0 0 10pt!important;border-bottom:2pt solid var(--ac,#1d4ed8)!important}
+#cv .cvp{width:66pt!important;height:66pt!important;flex:0 0 66pt!important;object-fit:cover!important}
+#cv .cvn{font-size:22pt!important;line-height:1.15!important;font-weight:800!important}
+#cv .cvj{font-size:12pt!important;line-height:1.3!important;margin-top:3pt!important}
+#cv .cvc{font-size:9pt!important;line-height:1.4!important;margin:8pt 0 10pt!important;overflow-wrap:anywhere!important}
+#cv .cvs{display:block!important;margin:10pt 0 0!important;break-inside:auto!important;page-break-inside:auto!important}
+#cv .cvs p,#cv .sk{orphans:3;widows:3;break-inside:auto!important;page-break-inside:auto!important}
+#cv .cvs h3{font-size:11pt!important;line-height:1.25!important;margin:0 0 5pt!important;padding:0 0 3pt!important;border-bottom:0.6pt solid #dbe2ed!important;break-after:avoid!important;page-break-after:avoid!important}
+#cv .cvs p{font-size:10.5pt!important;line-height:1.48!important;margin:0!important;white-space:pre-wrap!important;color:#263449!important}
+#cv .sk{gap:5pt!important}
+#cv .sk span{font-size:9.5pt!important;padding:2pt 7pt!important}
+#cv.modern .cvt{background:#f1f5ff!important;padding:10pt!important;border:0!important;border-inline-start:4pt solid var(--ac,#1d4ed8)!important;border-radius:5pt!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#cv.compact{padding:0!important;font-size:10.5pt!important}
+#cv.compact .cvs{margin-top:8pt!important}
+#cv.classic .cvt{border-bottom:2pt double var(--ac,#1d4ed8)!important}
 }
 </style>
 </head>
@@ -133,7 +133,6 @@ body.print-cover #clp{display:block;width:100%;min-height:0;height:auto;resize:n
 <button class="tb on" data-tab="cv-tool" data-i="tabCV" type="button"></button>
 <button class="tb" data-tab="cl-tool" data-i="tabCL" type="button"></button>
 <button class="tb" data-tab="int-tool" data-i="tabInt" type="button"></button>
-<button class="tb" data-tab="pdf-tool" data-i="tabPdf" type="button"></button>
 <button class="tb" data-tab="guide-tool" data-i="tabGuide" type="button"></button>
 </nav>
 
@@ -150,23 +149,22 @@ body.print-cover #clp{display:block;width:100%;min-height:0;height:auto;resize:n
 <select id="tpl"><option value="classic" data-i="tClassic"></option><option value="modern" data-i="tModern"></option><option value="compact" data-i="tCompact"></option></select>
 <label for="photo" data-i="lblPhoto"></label><input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
 <p class="hint" data-i="photoHint"></p>
-<button class="btn bs" id="removePhoto" type="button" data-i="photoRemove" hidden></button>
 <div class="fg">
-<div><label for="name" data-i="lblName"></label><input id="name" dir="auto" autocomplete="name" maxlength="100"></div>
-<div><label for="title" data-i="lblTitle"></label><input id="title" dir="auto" maxlength="120"></div>
-<div><label for="email" data-i="lblEmail"></label><input id="email" dir="auto" type="email" autocomplete="email" maxlength="254"></div>
-<div><label for="phone" data-i="lblPhone"></label><input id="phone" dir="auto" autocomplete="tel" maxlength="40"></div>
-<div style="grid-column:1/-1"><label for="city" data-i="lblCity"></label><input id="city" dir="auto" maxlength="120"></div>
-<div><label for="website" data-i="lblWeb"></label><input id="website" dir="auto" type="url" inputmode="url" maxlength="500"></div>
-<div><label for="linkedin" data-i="lblLI"></label><input id="linkedin" dir="auto" type="url" inputmode="url" maxlength="500"></div>
+<div><label for="name" data-i="lblName"></label><input id="name" autocomplete="name" maxlength="100"></div>
+<div><label for="title" data-i="lblTitle"></label><input id="title" maxlength="120"></div>
+<div><label for="email" data-i="lblEmail"></label><input id="email" type="email" autocomplete="email" maxlength="254"></div>
+<div><label for="phone" data-i="lblPhone"></label><input id="phone" autocomplete="tel" maxlength="40"></div>
+<div style="grid-column:1/-1"><label for="city" data-i="lblCity"></label><input id="city" maxlength="120"></div>
+<div><label for="website" data-i="lblWeb"></label><input id="website" type="url" inputmode="url" maxlength="500"></div>
+<div><label for="linkedin" data-i="lblLI"></label><input id="linkedin" type="url" inputmode="url" maxlength="500"></div>
 </div>
-<label for="summary" data-i="lblSum"></label><textarea id="summary"></textarea>
-<label for="exp" data-i="lblExp"></label><textarea id="exp"></textarea>
-<label for="edu" data-i="lblEdu"></label><textarea id="edu"></textarea>
-<label for="skills" data-i="lblSkills"></label><textarea id="skills"></textarea>
-<label for="languages" data-i="lblLang"></label><textarea id="languages"></textarea>
-<label for="certifications" data-i="lblCert"></label><textarea id="certifications"></textarea>
-<label for="projects" data-i="lblProj"></label><textarea id="projects"></textarea>
+<label for="summary" data-i="lblSum"></label><textarea id="summary" maxlength="12000"></textarea>
+<label for="exp" data-i="lblExp"></label><textarea id="exp" maxlength="12000"></textarea>
+<label for="edu" data-i="lblEdu"></label><textarea id="edu" maxlength="12000"></textarea>
+<label for="skills" data-i="lblSkills"></label><textarea id="skills" maxlength="12000"></textarea>
+<label for="languages" data-i="lblLang"></label><textarea id="languages" maxlength="12000"></textarea>
+<label for="certifications" data-i="lblCert"></label><textarea id="certifications" maxlength="12000"></textarea>
+<label for="projects" data-i="lblProj"></label><textarea id="projects" maxlength="12000"></textarea>
 <div class="act">
 <button class="btn bp" id="print" type="button" data-i="btnPrint"></button>
 <button class="btn bs" id="copycv" type="button" data-i="btnCopyCV"></button>
@@ -191,11 +189,11 @@ body.print-cover #clp{display:block;width:100%;min-height:0;height:auto;resize:n
 <label for="cln" data-i="lblClName"></label><input id="cln">
 <label for="clc" data-i="lblCompany"></label><input id="clc">
 <label for="clr" data-i="lblRole"></label><input id="clr">
-<label for="clpts" data-i="lblPoints"></label><textarea id="clpts"></textarea>
+<label for="clpts" data-i="lblPoints"></label><textarea id="clpts" maxlength="12000"></textarea>
 <div class="act"><button class="btn bp" id="gen" type="button" data-i="btnGen"></button><button class="btn bs" id="copy" type="button" data-i="btnCopy"></button></div>
 <div class="st" id="cls" aria-live="polite"></div>
 </div>
-<div class="panel"><div class="row" style="justify-content:space-between"><h2 data-i="clPrev" style="margin:0"></h2><button class="btn bs" id="printCL" type="button" data-i="clPrint"></button></div><textarea id="clp" dir="auto" rows="15" data-ph="clPh" aria-label="Cover letter"></textarea></div>
+<div class="panel"><h2 data-i="clPrev"></h2><textarea id="clp" maxlength="12000" rows="15" data-ph="clPh" aria-label="Cover letter"></textarea></div>
 </section>
 
 <section id="int-tool" class="tool">
@@ -206,7 +204,7 @@ body.print-cover #clp{display:block;width:100%;min-height:0;height:auto;resize:n
 <div class="row"><button class="chip" id="tips" type="button" data-i="btnTips"></button><button class="chip" id="timer" type="button"></button><span class="tm" id="td">01:30</span></div>
 <div id="qs"></div>
 <div class="rd"><h3 style="margin:0 0 6px" data-i="practice"></h3>
-<textarea id="ans" dir="auto" rows="5" data-ph="practicePh"></textarea>
+<textarea id="ans" maxlength="12000" rows="5" data-ph="practicePh"></textarea>
 <div class="hint" id="wc" aria-live="polite" style="text-align:end"></div></div>
 <div class="rd"><h3 style="margin:0 0 6px" data-i="vidTitle"></h3><p class="hint" data-i="vidDesc"></p>
 <div class="vg" id="vg"></div>
@@ -216,21 +214,6 @@ body.print-cover #clp{display:block;width:100%;min-height:0;height:auto;resize:n
 <div class="yt" id="ytw"><iframe id="yti" title="YouTube" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 </div>
 </div>
-</section>
-
-<section id="pdf-tool" class="tool">
-<div class="panel editor">
-<h2 data-i="pdfTitle"></h2>
-<p class="hint" data-i="pdfDesc"></p>
-<label for="pdftitle" data-i="pdfTitleLbl"></label><input id="pdftitle" maxlength="150" dir="auto">
-<label for="pdftext" data-i="pdfTextLbl"></label><textarea id="pdftext" rows="12" maxlength="50000" dir="auto" data-ph="pdfTextPh"></textarea>
-<label for="pdfsize" data-i="pdfSize"></label>
-<select id="pdfsize"><option value="14">14</option><option value="12">12</option><option value="16">16</option><option value="18">18</option></select>
-<div class="act"><button class="btn bp" id="pdfprint" type="button" data-i="pdfBtn"></button><button class="btn bd" id="pdfclear" type="button" data-i="pdfClear"></button></div>
-<div class="st" id="pdfs" aria-live="polite"></div>
-<p class="hint" data-i="pdfTip"></p>
-</div>
-<div class="panel pv"><div class="ph row"><h2 style="margin:0" data-i="preview"></h2></div><div id="pdfout" dir="auto" aria-live="polite"></div></div>
 </section>
 
 <section id="guide-tool" class="tool">
@@ -260,16 +243,13 @@ body.print-cover #clp{display:block;width:100%;min-height:0;height:auto;resize:n
 <button type="button" data-info="privacy" data-i="lPrivacy"></button>
 <button type="button" data-info="terms" data-i="lTerms"></button>
 </nav>
-<p>© <span id="yr"></span> Career Hub <span class="hint">· v2.1.0</span></p>
+<p>© <span id="yr"></span> Career Hub <span class="hint">· v2.1</span></p>
 </footer>
 
 <script>
 "use strict";
-const CONTACT_EMAIL="project2003g@gmail.com"; /* البريد المشترك الرسمي لمشاريعك */
+const CONTACT_EMAIL="project2003g@gmail.com"; /* غيّره إلى بريد دعم مخصص قبل النشر العام */
 const APP_VERSION="2.1.0";
-const CF_BEACON_TOKEN="e59bfc8241a849558202205657b5fd69";
-(function(){if(!/^[a-f0-9]{32}$/i.test(CF_BEACON_TOKEN))return;const a=document.createElement("script");a.defer=true;a.src="https://static.cloudflareinsights.com/beacon.min.js";a.setAttribute("data-cf-beacon",JSON.stringify({token:CF_BEACON_TOKEN}));document.head.appendChild(a)})();
-const CL_STYLES=["formal","modern","entry"];
 const MAX_BACKUP_BYTES=3*1024*1024;
 const MAX_FIELD_LENGTH=12000;
 const LI={ar:0,en:1,fr:2};
@@ -279,23 +259,14 @@ eyebrow:["أدواتك المهنية في مكان واحد","Your career tools
 heroTitle:["قدّم نفسك بثقة.","Present yourself with confidence.","Présentez-vous avec confiance."],
 heroText:["أنشئ سيرتك الذاتية، اكتب رسالة التغطية، واستعد لمقابلة العمل.","Build your CV, write a cover letter and prepare for interviews.","Créez votre CV, rédigez une lettre et préparez vos entretiens."],
 tabCV:["السيرة الذاتية","CV Builder","Créateur de CV"],tabCL:["رسالة التغطية","Cover Letter","Lettre de motivation"],tabInt:["التدرب للمقابلة","Interview Prep","Entretien"],tabGuide:["دليل الاستخدام","User guide","Guide"],
-tabPdf:["نص إلى PDF","Text to PDF","Texte en PDF"],
-pdfTitle:["حوّل أي نص إلى ملف PDF","Turn any text into a PDF","Transformez un texte en PDF"],
-pdfDesc:["اكتب أو الصق نصك، ثم احفظه كملف PDF. لا يُرفع النص إلى أي خادم ولا يُحفظ.","Type or paste your text, then save it as a PDF. Your text is never uploaded or stored.","Saisissez ou collez votre texte, puis enregistrez-le en PDF. Il n’est ni envoyé ni conservé."],
-pdfTitleLbl:["عنوان المستند (اختياري)","Document title (optional)","Titre du document (facultatif)"],
-pdfTextLbl:["النص","Text","Texte"],
-pdfTextPh:["اكتب أو الصق نصك هنا...","Type or paste your text here...","Saisissez ou collez votre texte ici..."],
-pdfSize:["حجم الخط","Font size","Taille du texte"],
-pdfBtn:["حفظ كملف PDF","Save as PDF","Enregistrer en PDF"],pdfClear:["مسح النص","Clear text","Effacer"],
-pdfEmpty:["ستظهر معاينة المستند هنا.","Your document preview will appear here.","L’aperçu du document apparaîtra ici."],
-pdfNeed:["اكتب نصًا أولًا.","Please write some text first.","Écrivez d’abord un texte."],
-pdfTip:["بعد الضغط ستفتح نافذة الطباعة: اختر «حفظ كملف PDF». على الآيفون: مشاركة ← طباعة ← قرّب المعاينة بإصبعين ← مشاركة ← حفظ في الملفات.","After you press the button, choose “Save as PDF” in the print window. On iPhone: Share → Print → pinch out on the preview → Share → Save to Files.","Après le clic, choisissez « Enregistrer au format PDF ». Sur iPhone : Partager → Imprimer → pincez l’aperçu → Partager → Enregistrer dans Fichiers."],
 cvEditor:["بيانات السيرة الذاتية","CV details","Informations du CV"],
 rdy:["اكتمال السيرة:","CV completeness:","Complétude du CV :"],
 tip0:["أضف الاسم والبيانات الأساسية","Add your name and contact info","Ajoutez nom et coordonnées"],tip1:["أضف الملخص أو الخبرة أو المهارات","Add summary, experience or skills","Ajoutez résumé, expérience ou compétences"],tip2:["السيرة جاهزة للمراجعة والطباعة","Ready to review and save as PDF","Prêt à relire et enregistrer en PDF"],
 samples:["أمثلة سريعة:","Quick samples:","Exemples rapides :"],sDev:["مطور برمجيات","Software Dev","Développeur"],sAcc:["محاسبة","Accounting","Comptabilité"],sCs:["خدمة عملاء","Customer Support","Service client"],
 lblColor:["لون القالب","Template color","Couleur du modèle"],lblTpl:["تصميم السيرة","CV layout","Mise en page"],tClassic:["كلاسيكي","Classic","Classique"],tModern:["عصري","Modern","Moderne"],tCompact:["مختصر","Compact","Compacte"],
-lblPhoto:["الصورة الشخصية (اختياري)","Profile photo (optional)","Photo (facultatif)"],photoRemove:["إزالة الصورة","Remove photo","Supprimer la photo"],photoHint:["PNG أو JPG أو WebP، بحد أقصى 5 ميغابايت؛ تُضغط الصورة قبل الحفظ.","PNG, JPG or WebP, up to 5 MB; resized before saving.","PNG, JPG ou WebP, jusqu’à 5 Mo ; redimensionnée avant l’enregistrement."],
+lblPhoto:["الصورة الشخصية (اختياري)","Profile photo (optional)","Photo (facultatif)"],
+removePhoto:["إزالة الصورة","Remove photo","Supprimer la photo"],
+photoHint:["PNG أو JPG أو WebP، بحد أقصى 5 ميغابايت؛ تُضغط الصورة قبل الحفظ.","PNG, JPG or WebP, up to 5 MB; resized before saving.","PNG, JPG ou WebP, jusqu’à 5 Mo ; redimensionnée avant l’enregistrement."],
 lblName:["الاسم الكامل","Full name","Nom complet"],lblTitle:["المسمى الوظيفي","Job title","Intitulé du poste"],lblEmail:["البريد الإلكتروني","Email","E-mail"],lblPhone:["رقم الهاتف","Phone","Téléphone"],lblCity:["المدينة، الدولة","City, Country","Ville, Pays"],
 lblWeb:["الموقع أو معرض الأعمال","Website / Portfolio","Site web / Portfolio"],lblLI:["رابط LinkedIn","LinkedIn URL","Lien LinkedIn"],
 lblSum:["الملخص المهني","Professional summary","Résumé professionnel"],lblExp:["الخبرة العملية","Work experience","Expérience"],lblEdu:["التعليم","Education","Formation"],lblSkills:["المهارات (افصل بينها بفاصلة)","Skills (comma-separated)","Compétences (séparées par des virgules)"],
@@ -314,14 +285,15 @@ importTooLarge:["حجم النسخة الاحتياطية كبير جدًا.","B
 importInvalid:["ملف النسخة غير صالح أو يحتوي بيانات غير متوقعة.","Backup is invalid or contains unexpected data.","Sauvegarde invalide ou données inattendues."],
 cleared:["تم مسح البيانات.","Your details have been cleared.","Les informations ont été effacées."],
 photoBad:["يرجى اختيار صورة PNG أو JPG أو WebP لا يتجاوز حجمها 5 ميغابايت.","Choose a PNG, JPG or WebP image up to 5 MB.","Choisissez une image PNG, JPG ou WebP de 5 Mo max."],
-confClear:["هل تريد مسح السيرة ومسودة الرسالة وإجابة التدريب؟","Clear your CV, cover-letter draft and practice answer?","Effacer le CV, la lettre et la réponse d’entraînement ?"],
+photoRemoved:["تمت إزالة الصورة الشخصية.","Profile photo removed.","Photo de profil supprimée."],
+confClear:["هل تريد مسح بيانات السيرة الذاتية؟","Clear your CV details?","Effacer les informations du CV ?"],
 confSample:["سيتم استبدال البيانات الحالية بمثال جاهز. هل تريد المتابعة؟","This will replace what you typed with a sample. Continue?","Ceci remplacera vos données par un exemple. Continuer ?"],
 sampleOk:["تم تحميل مثال جاهز.","Sample loaded.","Exemple chargé."],
 expOk:["تم تصدير نسخة من بياناتك.","Backup exported.","Sauvegarde exportée."],impOk:["تم استيراد البيانات.","Backup imported.","Sauvegarde importée."],impBad:["تعذر قراءة ملف النسخة الاحتياطية.","Could not read the backup file.","Impossible de lire la sauvegarde."],
 clTitle:["إنشاء رسالة تغطية","Create a cover letter","Créer une lettre de motivation"],lblStyle:["أسلوب الرسالة","Letter style","Style de lettre"],
 stFormal:["رسمي ومتوازن","Formal & balanced","Formel et équilibré"],stModern:["حديث ومباشر","Modern & concise","Moderne et direct"],stEntry:["حديث التخرج / قليل الخبرة","Entry-level / graduate","Débutant / jeune diplômé"],
 lblClName:["اسمك","Your name","Votre nom"],lblCompany:["اسم الشركة","Company name","Nom de l’entreprise"],lblRole:["المسمى الوظيفي","Job title","Intitulé du poste"],lblPoints:["نقاط القوة (سطر لكل نقطة)","Key strengths (one per line)","Points forts (un par ligne)"],
-btnGen:["إنشاء الرسالة","Generate letter","Générer la lettre"],btnCopy:["نسخ الرسالة","Copy letter","Copier la lettre"],clPrev:["معاينة الرسالة","Letter preview","Aperçu de la lettre"],clPrint:["طباعة / حفظ PDF","Print / Save PDF","Imprimer / PDF"],
+btnGen:["إنشاء الرسالة","Generate letter","Générer la lettre"],btnCopy:["نسخ الرسالة","Copy letter","Copier la lettre"],clPrev:["معاينة الرسالة","Letter preview","Aperçu de la lettre"],
 clPh:["ستظهر الرسالة هنا ويمكنك تعديلها قبل النسخ.","Your letter will appear here. You can edit it before copying.","Votre lettre apparaîtra ici. Vous pourrez la modifier."],
 need:["أدخل الاسم والشركة والمسمى الوظيفي أولًا.","Please enter your name, company and job title first.","Saisissez d’abord votre nom, l’entreprise et le poste."],
 copyOk:["تم نسخ الرسالة.","Letter copied.","Lettre copiée."],copyFail:["تعذر النسخ تلقائيًا؛ انسخ النص يدويًا.","Automatic copy failed; copy the text manually.","Copie automatique impossible ; copiez manuellement."],
@@ -359,9 +331,9 @@ contact:[["اتصل بنا","Contact us","Nous contacter"],[
 ["For questions, bug reports or suggestions, email us. Please do not send passwords or sensitive documents."],
 ["Pour toute question, problème ou suggestion, écrivez-nous. N’envoyez pas de mots de passe ni de documents sensibles."]]],
 privacy:[["سياسة الخصوصية","Privacy policy","Politique de confidentialité"],[
-["نوضح كيف تتعامل هذه النسخة مع المعلومات:","تُحفظ بيانات السيرة ومسودة رسالة التغطية وإجابة التدريب في التخزين المحلي لمتصفحك على جهازك.","لا ينشئ الموقع حسابات ولا يرسل هذه البيانات إلى خادم Career Hub أو صاحب عمل.","الصورة المرفوعة تبقى محليًا ضمن بيانات المتصفح.","عند معاينة فيديو يوتيوب أو فتح بحث فيه، يتصل متصفحك بيوتيوب وتنطبق سياسته.","قد يستخدم الموقع إحصاءات زيارات مجهولة من Cloudflare Web Analytics (عدد الزوار والدول والصفحات) بدون كوكيز ولا تتبع للأفراد، ولا تُرسل إليها بيانات سيرتك.","حذف بيانات المتصفح أو تغيير الجهاز قد يفقدك البيانات؛ استخدم التصدير. تاريخ التحديث: 1 ديسمبر 2026."],
-["How this version handles information:","Your CV, cover-letter draft and practice answer are stored in this browser on this device.","The site creates no accounts and does not send these details to a Career Hub server or employer.","An uploaded photo stays local with your browser data.","When you preview a YouTube video or open a search there, your browser connects to YouTube and its policies apply.","The site may use anonymous visit statistics from Cloudflare Web Analytics (visitors, countries, pages) without cookies or tracking of individuals; your CV data is never sent to it.","Clearing browser data or switching devices may lose your data; use Export. Last updated: 1 December 2026."],
-["Voici comment cette version traite les informations :","Votre CV, votre lettre et votre réponse d’entraînement sont stockés localement dans ce navigateur.","Le site ne crée pas de compte et n’envoie pas ces données à un serveur Career Hub ou à un employeur.","La photo reste stockée localement.","Si vous ouvrez un aperçu ou une recherche YouTube, votre navigateur se connecte à YouTube et sa politique s’applique.","Le site peut utiliser des statistiques de visite anonymes de Cloudflare Web Analytics (visiteurs, pays, pages) sans cookies ni suivi individuel ; les données de votre CV ne lui sont jamais envoyées.","Effacer les données ou changer d’appareil peut les faire perdre ; utilisez l’export. Dernière mise à jour : 1 décembre 2026."]]],
+["نوضح كيف تتعامل هذه النسخة مع المعلومات:","تُحفظ بيانات السيرة ومسودة رسالة التغطية وإجابة التدريب في التخزين المحلي لمتصفحك على جهازك.","لا ينشئ الموقع حسابات ولا يرسل هذه البيانات إلى خادم Career Hub أو صاحب عمل.","الصورة المرفوعة تبقى محليًا ضمن بيانات المتصفح.","عند معاينة فيديو يوتيوب أو فتح بحث فيه، يتصل متصفحك بيوتيوب وتنطبق سياسته.","حذف بيانات المتصفح أو تغيير الجهاز قد يفقدك البيانات؛ استخدم التصدير. تاريخ التحديث: 1 ديسمبر 2026."],
+["How this version handles information:","Your CV, cover-letter draft and practice answer are stored in this browser on this device.","The site creates no accounts and does not send these details to a Career Hub server or employer.","An uploaded photo stays local with your browser data.","When you preview a YouTube video or open a search there, your browser connects to YouTube and its policies apply.","Clearing browser data or switching devices may lose your data; use Export. Last updated: 1 December 2026."],
+["Voici comment cette version traite les informations :","Votre CV, votre lettre et votre réponse d’entraînement sont stockés localement dans ce navigateur.","Le site ne crée pas de compte et n’envoie pas ces données à un serveur Career Hub ou à un employeur.","La photo reste stockée localement.","Si vous ouvrez un aperçu ou une recherche YouTube, votre navigateur se connecte à YouTube et sa politique s’applique.","Effacer les données ou changer d’appareil peut les faire perdre ; utilisez l’export. Dernière mise à jour : 1 décembre 2026."]]],
 terms:[["شروط الاستخدام","Terms of use","Conditions d’utilisation"],[
 ["باستخدام Career Hub فإنك توافق على:","الأدوات مجانية للمساعدة فقط ولا تضمن وظيفة أو مقابلة.","أنت مسؤول عن دقة بياناتك ومراجعة المستندات قبل إرسالها.","أسئلة المقابلات أمثلة تدريبية وليست أسئلة مؤكدة من جهة توظيف.","قد تتغير الأدوات أو تتوقف مؤقتًا أثناء التطوير."],
 ["By using Career Hub you agree that:","The tools are free and for assistance only; they do not guarantee a job or interview.","You are responsible for the accuracy of your data and for reviewing documents before sending.","Interview questions are practice examples, not confirmed employer questions.","Tools may change or be unavailable during development."],
@@ -400,13 +372,13 @@ cs:{name:"Youssef Al-Kindi",title:"Customer Support Specialist",email:"youssef.e
 
 const $=id=>document.getElementById(id);
 const ids=["name","title","email","phone","city","website","linkedin","summary","exp","edu","skills","languages","certifications","projects"];
-const TABMAP={"cv-tool":"cv","cl-tool":"cover-letter","int-tool":"interview","pdf-tool":"text-to-pdf","guide-tool":"guide"};
+const TABMAP={"cv-tool":"cv","cl-tool":"cover-letter","int-tool":"interview","guide-tool":"guide"};
 let lang="en",photo="",timerId=null,remain=90,lastFocus=null,curTab="cv-tool";
 const tr=k=>T[k][LI[lang]];
 const okPhoto=s=>typeof s==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(s);
 function pickLang(){
  try{const s=localStorage.getItem("ch-lang");if(s&&s in LI)return s}catch(e){}
- return "en";
+ const n=(navigator.language||"en").slice(0,2).toLowerCase();return n in LI?n:"en";
 }
 function el(tag,text,cls,parent){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;if(parent)parent.appendChild(e);return e}
 
@@ -416,24 +388,9 @@ function applyLang(l){
  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(T[k])e.textContent=tr(k)});
  document.querySelectorAll("[data-ph]").forEach(e=>{e.placeholder=tr(e.dataset.ph)});
  $("lang").value=lang;
- buildGuide();buildCats();buildQs();buildVideos();renderCV();readiness();wordCount();timerLabel();pdfRender();setTitle();
+ buildGuide();buildCats();buildQs();buildVideos();renderCV();readiness();wordCount();timerLabel();setTitle();
  try{localStorage.setItem("ch-lang",lang)}catch(e){}
 }
-function pdfRender(){
- const o=$("pdfout");o.replaceChildren();
- const t=$("pdftext").value,ti=$("pdftitle").value.trim();
- o.style.fontSize=$("pdfsize").value+"px";
- if(!t.trim()&&!ti){el("div",tr("pdfEmpty"),"empty",o);return}
- if(ti)el("h1",ti,"pdfh",o);
- el("div",t,"pdft",o);
-}
-["pdftext","pdftitle"].forEach(i=>$(i).addEventListener("input",pdfRender));
-$("pdfsize").addEventListener("change",pdfRender);
-$("pdfprint").addEventListener("click",()=>{
- if(!$("pdftext").value.trim()){$("pdfs").textContent=tr("pdfNeed");$("pdftext").focus();return}
- $("pdfs").textContent="";pdfRender();window.print();
-});
-$("pdfclear").addEventListener("click",()=>{$("pdftext").value="";$("pdftitle").value="";$("pdfs").textContent="";pdfRender()});
 function setTitle(){
  const tab=document.querySelector('.tb[data-tab="'+curTab+'"]');
  document.title=(tab?tab.textContent+" | ":"")+"Career Hub";
@@ -441,6 +398,7 @@ function setTitle(){
  if(m)m.content=tr("heroText");
 }
 function switchTab(id,fromHash){
+ if(id!=="int-tool"&&timerId){clearInterval(timerId);timerId=null;remain=90;$("td").textContent=fmt(remain);timerLabel()}
  curTab=id;
  document.querySelectorAll(".tool").forEach(e=>e.classList.toggle("on",e.id===id));
  document.querySelectorAll(".tb").forEach(e=>e.classList.toggle("on",e.dataset.tab===id));
@@ -458,7 +416,7 @@ $("lang").addEventListener("change",e=>applyLang(e.target.value));
 $("gstart").addEventListener("click",()=>switchTab("cv-tool"));
 $("theme").addEventListener("click",()=>{
  const n=document.documentElement.dataset.theme==="dark"?"light":"dark";
- document.documentElement.dataset.theme=n;$("theme").textContent=n==="dark"?"☀️":"🌙";$("theme").setAttribute("aria-label",n==="dark"?"Switch to light theme":"Switch to dark theme");
+ document.documentElement.dataset.theme=n;$("theme").textContent=n==="dark"?"☀️":"🌙";
  try{localStorage.setItem("ch-theme",n)}catch(e){}
 });
 function buildGuide(){const ol=$("gl");ol.replaceChildren();GUIDE[LI[lang]].forEach(t=>el("li",t,null,ol))}
@@ -491,7 +449,25 @@ function readiness(){
 }
 function collect(){const d={};ids.forEach(i=>d[i]=$(i).value);d.photo=photo;d.color=$("color").value;d.template=$("tpl").value;return d}
 function safeLocalSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
-function validTextObject(d){if(!d||typeof d!=="object"||Array.isArray(d))return false;return ids.every(k=>d[k]===undefined||typeof d[k]==="string")&&(d.photo===undefined||typeof d.photo==="string")}
+function validTextObject(d){
+ if(!d||typeof d!=="object"||Array.isArray(d))return false;
+ if(!ids.every(k=>d[k]===undefined||(typeof d[k]==="string"&&d[k].length<=MAX_FIELD_LENGTH)))return false;
+ if(d.photo!==undefined&&d.photo!==""&&(!okPhoto(d.photo)||d.photo.length>=1500000))return false;
+ if(d.color!==undefined&&!/^#[0-9a-f]{6}$/i.test(d.color))return false;
+ if(d.template!==undefined&&!["classic","modern","compact"].includes(d.template))return false;
+ return true;
+}
+function validDrafts(d){
+ if(d===undefined)return true;
+ if(!d||typeof d!=="object"||Array.isArray(d))return false;
+ if(d.coverLetter!==undefined){
+  const c=d.coverLetter;
+  if(!c||typeof c!=="object"||Array.isArray(c))return false;
+  if(!["cln","clc","clr","clpts","clp"].every(k=>c[k]===undefined||(typeof c[k]==="string"&&c[k].length<=MAX_FIELD_LENGTH)))return false;
+  if(c.clstyle!==undefined&&!["formal","modern","entry"].includes(c.clstyle))return false;
+ }
+ return d.interviewAnswer===undefined||(typeof d.interviewAnswer==="string"&&d.interviewAnswer.length<=MAX_FIELD_LENGTH);
+}
 function cleanCVData(d){const out={};ids.forEach(k=>{out[k]=typeof d[k]==="string"?d[k].slice(0,MAX_FIELD_LENGTH):""});out.photo=okPhoto(d.photo)&&d.photo.length<1500000?d.photo:"";out.color=/^#[0-9a-f]{6}$/i.test(d.color||"")?d.color:"#1d4ed8";out.template=["classic","modern","compact"].includes(d.template)?d.template:"classic";return out}
 function backupPayload(){return {app:"Career Hub",version:APP_VERSION,exportedAt:new Date().toISOString(),data:collect(),drafts:{coverLetter:Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])),interviewAnswer:$("ans").value}}}
 let saveT;
@@ -501,7 +477,6 @@ function fill(d){
  const clean=cleanCVData(d||{});
  ids.forEach(i=>{$(i).value=clean[i]});
  photo=clean.photo;
- if($("removePhoto"))$("removePhoto").hidden=!photo;
  $("color").value=clean.color;
  $("tpl").value=clean.template;
 }
@@ -529,7 +504,7 @@ $("impfile").addEventListener("change",e=>{
   fill(d);
   if(packaged&&raw.drafts&&typeof raw.drafts==="object"){
    const cl=raw.drafts.coverLetter;
-   if(cl&&typeof cl==="object")["cln","clc","clr","clpts","clstyle","clp"].forEach(k=>{if(typeof cl[k]==="string"&&(k!=="clstyle"||CL_STYLES.includes(cl[k])))$(k).value=cl[k].slice(0,MAX_FIELD_LENGTH)});
+   if(cl&&typeof cl==="object")["cln","clc","clr","clpts","clstyle","clp"].forEach(k=>{if(typeof cl[k]==="string")$(k).value=cl[k].slice(0,MAX_FIELD_LENGTH)});
    if(typeof raw.drafts.interviewAnswer==="string")$("ans").value=raw.drafts.interviewAnswer.slice(0,MAX_FIELD_LENGTH);
    safeLocalSet("ch-cover",Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])));
    try{localStorage.setItem("ch-interview-answer",$("ans").value)}catch(e){}
@@ -541,23 +516,27 @@ $("impfile").addEventListener("change",e=>{
 });
 async function optimizePhoto(file){
  const bitmap=await createImageBitmap(file);
- const scale=Math.min(1,700/Math.max(bitmap.width,bitmap.height));
- const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
- const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close&&bitmap.close();
- return canvas.toDataURL("image/jpeg",0.78);
+ try{
+  const scale=Math.min(1,900/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  for(const quality of [.78,.68,.58,.48]){
+   const result=canvas.toDataURL("image/jpeg",quality);
+   if(result.length<1400000)return result;
+  }
+  throw new Error("photo-too-large");
+ }finally{if(bitmap.close)bitmap.close()}
 }
 $("photo").addEventListener("change",async e=>{
  const f=e.target.files&&e.target.files[0];if(!f)return;
  if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){alert(tr("photoBad"));e.target.value="";return}
- try{
-  const compressed=await optimizePhoto(f);
-  if(!okPhoto(compressed)||compressed.length>1400000)throw new Error("image-too-large");
-  photo=compressed;update();$("sv").textContent=tr("photoCompressed");
-  $("removePhoto").hidden=false;
- }catch(err){alert(tr("photoBad"));$("photo").value=""}
+ try{photo=await optimizePhoto(f);update();$("sv").textContent=tr("photoCompressed")}
+ catch(err){alert(tr("photoBad"));e.target.value=""}
 });
 $("removePhoto").addEventListener("click",()=>{
- photo="";$("photo").value="";$("removePhoto").hidden=true;update();
+ photo="";$("photo").value="";update();$("sv").textContent=tr("photoRemoved");
 });
 $("print").addEventListener("click",()=>window.print());
 $("copycv").addEventListener("click",async()=>{
@@ -570,8 +549,7 @@ $("copycv").addEventListener("click",async()=>{
 $("clear").addEventListener("click",()=>{
  if(!confirm(tr("confClear")))return;
  fill({});$("photo").value="";
- ["cln","clc","clr","clpts","clp","ans"].forEach(k=>{$(k).value=""});$("clstyle").value="formal";wordCount();
- try{localStorage.removeItem("ch-cv");localStorage.removeItem("ch-cover");localStorage.removeItem("ch-interview-answer")}catch(e){}
+ try{localStorage.removeItem("ch-cv")}catch(e){}
  renderCV();readiness();$("sv").textContent=tr("cleared");
 });
 
@@ -581,21 +559,12 @@ function generate(silent){
  if(!n||!c||!r){$("cls").textContent=tr("need");return false}
  const t=CLT[LI[lang]],pts=$("clpts").value.split("\n").map(s=>s.trim()).filter(Boolean);
  const b=pts.length?pts.map(x=>"• "+x).join("\n"):t.d;
- $("clp").value=(t[$("clstyle").value]||t.formal).split("{c}").join(c).split("{r}").join(r).split("{n}").join(n).split("{b}").join(b);
- persistCover();$("cls").textContent="";return true;
+ $("clp").value=t[$("clstyle").value].split("{c}").join(c).split("{r}").join(r).split("{n}").join(n).split("{b}").join(b);
+ $("cls").textContent="";return true;
 }
 $("gen").addEventListener("click",()=>generate());
-function persistCover(){safeLocalSet("ch-cover",Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])))}
-["cln","clc","clr","clpts","clstyle","clp"].forEach(id=>$(id).addEventListener("input",persistCover));
-$("clstyle").addEventListener("change",persistCover);
-$("printCL").addEventListener("click",()=>{
- if(!$("clp").value.trim()&&!generate())return;
- persistCover();document.body.classList.add("print-cover");
- const area=$("clp"),oldHeight=area.style.height;
- area.style.height=area.scrollHeight+"px";
- const done=()=>{document.body.classList.remove("print-cover");area.style.height=oldHeight;window.removeEventListener("afterprint",done)};
- window.addEventListener("afterprint",done);window.print();setTimeout(done,1500);
-});
+["cln","clc","clr","clpts","clstyle","clp"].forEach(id=>$(id).addEventListener("input",()=>safeLocalSet("ch-cover",Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])))));
+["clstyle"].forEach(id=>$(id).addEventListener("change",()=>safeLocalSet("ch-cover",Object.fromEntries(["cln","clc","clr","clpts","clstyle","clp"].map(k=>[k,$(k).value])))));
 async function copyText(text){
  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
  const h=document.createElement("textarea");h.value=text;h.style.cssText="position:fixed;opacity:0";document.body.appendChild(h);h.select();
@@ -630,8 +599,7 @@ const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(
 function timerLabel(){$("timer").textContent=timerId?tr("tmStop"):tr("tmStart")}
 $("timer").addEventListener("click",()=>{
  if(timerId){clearInterval(timerId);timerId=null;remain=90;$("td").textContent=fmt(remain);timerLabel();return}
- if(remain<=0){remain=90;$("td").textContent=fmt(remain)}
- timerId=setInterval(()=>{remain--;$("td").textContent=fmt(Math.max(0,remain));if(remain<=0){clearInterval(timerId);timerId=null;timerLabel()}},1000);
+ timerId=setInterval(()=>{remain--;$("td").textContent=fmt(Math.max(0,remain));if(remain<=0){clearInterval(timerId);timerId=null;remain=90;timerLabel()}},1000);
  timerLabel();
 });
 function wordCount(){$("wc").textContent=$("ans").value.trim().split(/\s+/).filter(Boolean).length+" "+tr("words")}
@@ -647,8 +615,9 @@ function buildVideos(){
 function ytId(raw){
  try{
   const u=new URL(raw.trim());
-  if(u.hostname==="youtu.be")return u.pathname.split("/")[1]||null;
-  if(u.hostname==="youtube.com"||u.hostname.endsWith(".youtube.com")){
+  const host=u.hostname.toLowerCase();
+  if(host==="youtu.be")return u.pathname.split("/")[1]||null;
+  if(["youtube.com","www.youtube.com","m.youtube.com"].includes(host)){
    if(u.searchParams.get("v"))return u.searchParams.get("v");
    const p=u.pathname.split("/").filter(Boolean),i=p.findIndex(x=>["embed","shorts","live"].includes(x));
    if(i!==-1&&p[i+1])return p[i+1];
@@ -706,9 +675,9 @@ document.addEventListener("keydown",e=>{
 $("yr").textContent=new Date().getFullYear();
 try{
  const th=localStorage.getItem("ch-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
- document.documentElement.dataset.theme=th;$("theme").textContent=th==="dark"?"☀️":"🌙";$("theme").setAttribute("aria-label",th==="dark"?"Switch to light theme":"Switch to dark theme");
+ document.documentElement.dataset.theme=th;$("theme").textContent=th==="dark"?"☀️":"🌙";
  const s=JSON.parse(localStorage.getItem("ch-cv")||"null");if(s&&typeof s==="object")fill(s);
- const cl=JSON.parse(localStorage.getItem("ch-cover")||"null");if(cl&&typeof cl==="object")["cln","clc","clr","clpts","clstyle","clp"].forEach(k=>{if(typeof cl[k]==="string"&&(k!=="clstyle"||CL_STYLES.includes(cl[k])))$(k).value=cl[k]});
+ const cl=JSON.parse(localStorage.getItem("ch-cover")||"null");if(cl&&typeof cl==="object")["cln","clc","clr","clpts","clstyle","clp"].forEach(k=>{if(typeof cl[k]==="string")$(k).value=cl[k]});
  const ia=localStorage.getItem("ch-interview-answer");if(typeof ia==="string")$("ans").value=ia;
 }catch(e){}
 applyLang(pickLang());
